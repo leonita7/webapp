@@ -33,3 +33,32 @@ Mir ist bewusst, dass folgendes als Täuschungsversuch gewertet wird und zu eine
 - Jegliche Nutzung von Agentic AI.
 
 Mir ist weiterhin bewusst, dass ich, sofern ich zur Erstellung dieser Arbeit KI-basierte Hilfsmittel verwendet habe, die Verantwortung für eventuell durch die KI generierte fehlerhafte oder verzerrte Inhalte, fehlerhafte Referenzen, Verstöße gegen das Datenschutz- und Urheberrecht oder Plagiate trage.
+
+
+
+# Melike Özen
+
+## Verantwortung für das vertikale Feature
+
+### Eigenes Feature: Nutzer und Profile
+
+Verantwortlich für die nutzerbezogenen Funktionen von HWR Share. Dazu gehören die Registrierung, der Login sowie die Erstellung und Verwaltung von Nutzerprofilen. Auch nutzerbezogene Funktionen und Berechtigungen gehören zu diesem Bereich.
+
+Die Umsetzung umfasst das Frontend, die Geschäftslogik und die Datenbankanbindung.
+
+## Verantwortung für das Portfolio
+
+### Portfolio C – Nutzererfahrung und Design- und Code-Konsistenz
+
+Verantwortlich für die Abstimmung einer einheitlichen Nutzererfahrung sowie die gestalterische und technische Konsistenz der Anwendung.
+
+Zu den Aufgabenbereichen gehören:
+
+- Abstimmung der zentralen Nutzerreise
+- Einheitliche Navigation und Seitenstruktur
+- Abstimmung einheitlicher Formulare, Validierungen und Rückmeldungen
+- Überwachung gemeinsamer Code-Konventionen und der Integration
+
+## Dokumentation des Projektfortschritts
+
+Die konkreten Umsetzungsschritte, Git-Commits, Testergebnisse und weiteren Arbeitsnachweise werden im Laufe des Projekts ergänzt.

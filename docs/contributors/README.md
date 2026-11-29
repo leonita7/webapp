@@ -19,7 +19,7 @@ Zusätzlich übernimmt jedes Teammitglied die Koordination und Qualitätssicheru
 
 - **Alina Aydogdu – Angebotsübersicht:** Darstellung der verfügbaren Lernmaterialien, Angebotskarten, Kategorien sowie Such- und Filterfunktionen.
 - **Leonita Shabani – Angebotsverwaltung:** Erstellen, Bearbeiten und Löschen von Angeboten sowie Validierung der Eingaben.
-- **Melike Özer – Nutzer und Profile:** Registrierung, Login, Nutzerprofile und nutzerbezogene Funktionen.
+- **Melike Özen – Nutzer und Profile:** Registrierung, Login, Nutzerprofile und nutzerbezogene Funktionen.
 - **Beyza Çelik – Angebotsdetails und Chat:** Detailansicht der Angebote und Chatfunktion, damit Nutzer miteinander kommunizieren und Treffen zur Übergabe der Materialien vereinbaren können.
 
 Jedes Feature wird eigenständig über alle technischen Ebenen hinweg umgesetzt und verantwortet.

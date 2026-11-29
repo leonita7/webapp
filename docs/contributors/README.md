@@ -28,7 +28,7 @@ Jedes Feature wird eigenständig über alle technischen Ebenen hinweg umgesetzt 
 
 - **Alina Aydogdu – Portfolio A (Discovery Process und API):** Koordination der Discovery-Aktivitäten, Dokumentation der Forschungsergebnisse, Identifikation von Discovery-Lücken sowie Definition und Abstimmung der API.
 - **Leonita Shabani – Portfolio B (App Scope und Data Integration):** Übertragung der Discovery-Ergebnisse in den App-Umfang, Pflege der Value Proposition, Priorisierung der Funktionen sowie Koordination der Datenmodell- und Datenbankintegration.
-- **Melike Özer – Portfolio C (User Experience und Design + Code Coherence):** Abstimmung der zentralen User Journey, einheitliche Navigation und Seitenstruktur sowie Koordination gemeinsamer Design- und Code-Konventionen.
+- **Melike Özen – Portfolio C (User Experience und Design + Code Coherence):** Abstimmung der zentralen User Journey, einheitliche Navigation und Seitenstruktur sowie Koordination gemeinsamer Design- und Code-Konventionen.
 - **Beyza Çelik – Portfolio D (Documentation Quality und Repository Delivery):** Koordination der Projektdokumentation, Überprüfung der Design Decisions, Abstimmung der Individual Contributions sowie Kontrolle der README und der Repository-Auslieferung.
 
 Die Datenbankstruktur, Schnittstellen und gemeinsamen Produktregeln werden teamübergreifend abgestimmt. Alle Teammitglieder beteiligen sich außerdem an Discovery, Implementierung, Review, Dokumentation, Integration und Tests.

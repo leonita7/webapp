@@ -33,3 +33,28 @@ Mir ist bewusst, dass folgendes als Täuschungsversuch gewertet wird und zu eine
 - Jegliche Nutzung von Agentic AI.
 
 Mir ist weiterhin bewusst, dass ich, sofern ich zur Erstellung dieser Arbeit KI-basierte Hilfsmittel verwendet habe, die Verantwortung für eventuell durch die KI generierte fehlerhafte oder verzerrte Inhalte, fehlerhafte Referenzen, Verstöße gegen das Datenschutz- und Urheberrecht oder Plagiate trage.
+
+
+# Leonita Shabani
+
+## Verantwortung für das vertikale Feature
+
+### Eigenes Feature: Angebotsverwaltung
+
+Verantwortlich für die Verwaltung der Angebote innerhalb von HWR Share. Nutzer sollen eigene Lernmaterialien und Angebote erstellen, bearbeiten und löschen können. Zusätzlich gehört die Validierung der eingegebenen Informationen zum Funktionsumfang.
+
+Die Umsetzung umfasst das Frontend, die Geschäftslogik und die Datenbankanbindung.
+
+## Verantwortung für das Portfolio
+
+### Portfolio B – App-Umfang und Datenintegration
+
+Verantwortlich für die Abstimmung des Funktionsumfangs der Anwendung und die Koordination der Datenintegration.
+
+Zu den Aufgabenbereichen gehören:
+
+- Übertragung der Discovery-Ergebnisse in den App-Umfang
+- Pflege des Wertversprechens
+- Priorisierung der Funktionen
+- Koordination des Datenmodells und der Datenbankstruktur
+- Abstimmung von Beziehungen, Schlüsseln und Datenbankbedingungen

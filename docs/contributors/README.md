@@ -13,8 +13,6 @@ Für die Entwicklung von HWR Share haben wir unsere Arbeit in vier vertikale Fea
 
 Jedes Teammitglied übernimmt die eigenständige Verantwortung für ein vertikales Feature. Diese Verantwortung umfasst die Umsetzung des jeweiligen Features vom Frontend über die Backend- und Geschäftslogik bis hin zur Datenbankanbindung.
 
-Zusätzlich übernimmt jedes Teammitglied die Koordination und Qualitätssicherung eines übergreifenden Portfolios. Die Portfolios dienen der Abstimmung und Integration des Gesamtprojekts. Die jeweiligen Verantwortlichkeiten entbinden die anderen Teammitglieder nicht von ihrer gemeinsamen Mitarbeit.
-
 ### Vertikale Feature-Verantwortung
 
 - **Alina Aydogdu – Angebotsübersicht:** Darstellung der verfügbaren Lernmaterialien, Angebotskarten, Kategorien sowie Such- und Filterfunktionen.

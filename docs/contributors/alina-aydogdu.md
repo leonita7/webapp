@@ -33,3 +33,31 @@ Mir ist bewusst, dass folgendes als Täuschungsversuch gewertet wird und zu eine
 - Jegliche Nutzung von Agentic AI.
 
 Mir ist weiterhin bewusst, dass ich, sofern ich zur Erstellung dieser Arbeit KI-basierte Hilfsmittel verwendet habe, die Verantwortung für eventuell durch die KI generierte fehlerhafte oder verzerrte Inhalte, fehlerhafte Referenzen, Verstöße gegen das Datenschutz- und Urheberrecht oder Plagiate trage.
+
+
+# Alina Aydogdu
+
+## Verantwortung für das vertikale Feature
+
+### Eigenes Feature: Angebotsübersicht
+
+Verantwortlich für die Angebotsübersicht von HWR Share. Dieses Feature ermöglicht Nutzern, verfügbare Lernmaterialien und Angebote anzusehen und passende Materialien mithilfe von Kategorien sowie Such- und Filterfunktionen zu finden.
+
+Die Umsetzung umfasst das Frontend, die Geschäftslogik und die Datenbankanbindung.
+
+## Verantwortung für das Portfolio
+
+### Portfolio A – Discovery-Prozess und API
+
+Verantwortlich für die Koordination des Discovery-Prozesses und die Abstimmung der API.
+
+Zu den Aufgabenbereichen gehören:
+
+- Planung und Dokumentation der Discovery-Aktivitäten
+- Auswertung der Nutzerforschung und Identifikation von Wissenslücken
+- Definition des API-Zwecks
+- Abstimmung und Überprüfung der API-Funktionalität
+
+## Dokumentation des Projektfortschritts
+
+Die konkreten Umsetzungsschritte, Git-Commits, Testergebnisse und weiteren Arbeitsnachweise werden im Laufe des Projekts ergänzt.

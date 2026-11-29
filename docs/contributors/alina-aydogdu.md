@@ -57,7 +57,3 @@ Zu den Aufgabenbereichen gehören:
 - Auswertung der Nutzerforschung und Identifikation von Wissenslücken
 - Definition des API-Zwecks
 - Abstimmung und Überprüfung der API-Funktionalität
-
-## Dokumentation des Projektfortschritts
-
-Die konkreten Umsetzungsschritte, Git-Commits, Testergebnisse und weiteren Arbeitsnachweise werden im Laufe des Projekts ergänzt.

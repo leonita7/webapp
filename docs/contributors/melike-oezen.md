@@ -58,7 +58,3 @@ Zu den Aufgabenbereichen gehören:
 - Einheitliche Navigation und Seitenstruktur
 - Abstimmung einheitlicher Formulare, Validierungen und Rückmeldungen
 - Überwachung gemeinsamer Code-Konventionen und der Integration
-
-## Dokumentation des Projektfortschritts
-
-Die konkreten Umsetzungsschritte, Git-Commits, Testergebnisse und weiteren Arbeitsnachweise werden im Laufe des Projekts ergänzt.

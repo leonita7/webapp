@@ -32,7 +32,7 @@ Mir ist bewusst, dass folgendes als Täuschungsversuch gewertet wird und zu eine
 - Die nicht vollständige Offenlegung genutzter KI-Systeme;
 - Jegliche Nutzung von Agentic AI.
 
-Mir ist weiterhin bewusst, dass ich, sofern ich zur Erstellung dieser Arbeit KI-basierte Hilfsmittel verwendet habe, die Verantwortung für eventuell durch die KI generierte fehlerhafte oder verzerrte Inhalte, fehlerhafte Referenzen, Verstöße gegen das Datenschutz- und Urheberrecht oder Plagiate trage.
+Mir ist weiterhin bewusst, dass ich, sofern ich zur Erstellung dieser Arbeit KI-basierte Hilfsmittel verwendet habe, die Verantwortung für eventuell durch die KI generierte fehlerhafte oder verzerrte Inhalte, fehlerhafte Referenzen, Verstöße gegen das Datenschutz- und Urheberrecht oder Plagiate trage. melike2
 
 # Vertical Feature Ownership
 

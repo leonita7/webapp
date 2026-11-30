@@ -1,0 +1,67 @@
+# Beyza-Nur Celik
+
+## Meta-Goals
+
+### Target grade
+
+Mein Ziel ist es, in diesem Modul eine Bewertung zwischen 1,0 und 1,7 zu erreichen. Dafür möchte ich aktiv an unserem Projekt mitarbeiten, meine Aufgaben zuverlässig erledigen und die behandelten Inhalte verstehen und praktisch anwenden können.
+
+### Personal goals
+
+Ich möchte meine bisherigen Kenntnisse und Erfahrungen in das gemeinsame Projekt einbringen. Gleichzeitig möchte ich durch Trainings, selbstständige Übungen und die Zusammenarbeit im Team dazulernen und neue Erkenntnisse direkt in unserem Projekt anwenden.
+
+Ein besonderer Schwerpunkt liegt für mich darauf, meine Kenntnisse in Python und Flask auszubauen. Dafür möchte ich regelmäßig eigenständig Python-Aufgaben bearbeiten und üben, eigene Lösungswege zu entwickeln. So möchte ich beim Programmieren sicherer werden und besser nachvollziehen können, wie und warum mein Code funktioniert.
+
+Außerdem möchte ich mehr praktische Erfahrung bei der Entwicklung einer Webanwendung sammeln. Ich möchte verstehen, wie eine solche Anwendung strukturiert aufgebaut wird und wie Frontend, Backend und Datenbank zusammenarbeiten. Dabei ist mir wichtig, die Zusammenhänge zu verstehen und einzelne Funktionen zunehmend selbstständig umsetzen zu können.
+
+Auch meinen Umgang mit Git und GitHub möchte ich verbessern. Dazu gehört für mich, Änderungen nachvollziehbar zu dokumentieren und gemeinsam mit anderen am Code zu arbeiten.
+
+Im Team möchte ich mich aktiv beteiligen, eigene Ideen einbringen und Verantwortung für meine Aufgaben übernehmen. Bei Schwierigkeiten möchte ich zunächst selbst nach Lösungen suchen und bei Bedarf gezielt Fragen stellen. Mein Ziel ist es, auf diese Weise zum Fortschritt unseres Projekts beizutragen und meine Fähigkeiten weiterzuentwickeln und diese aktiv einzubringen.
+
+---
+
+## Eidesstattliche Erklärung
+
+Beyza-Nur Celik, Matrikelnr.: 77201368150
+
+Ich erkläre an Eides statt:
+
+Diese Arbeit habe ich selbständig und eigenhändig erstellt. Die den benutzten Quellen wörtlich oder inhaltlich entnommenen Stellen habe ich als solche kenntlich gemacht. Diese Erklärung gilt für jeglichen als Projektergebnis eingereichten Inhalt, einschließlich Quellcode, Texte und Illustrationen.
+
+KI-Systeme (z.B. LLM-basierte Werkzeuge) habe ich ausschließlich als Hilfsmittel gemäß den Vorgaben im Modul eingesetzt. Insbesondere habe ich zu keiner Zeit und in keiner Weise agentische Systeme ("Agentic AI") genutzt. Jegliche Nutzung habe ich vollständig und gemäß den geltenden Regeln und Vorgaben an HWR Berlin und Fachbereich 1 dokumentiert.
+
+Mir ist bewusst, dass folgendes als Täuschungsversuch gewertet wird und zu einer Beurteilung der Modulleistung mit "nicht ausreichend" führt:
+
+- Die wörtliche oder nahezu wörtliche Wiedergabe von fremden Inhalten – einschließlich KI-generierter Inhalte – ohne Quellenangabe;
+- Die nicht vollständige Offenlegung genutzter KI-Systeme;
+- Jegliche Nutzung von Agentic AI.
+
+Mir ist weiterhin bewusst, dass ich, sofern ich zur Erstellung dieser Arbeit KI-basierte Hilfsmittel verwendet habe, die Verantwortung für eventuell durch die KI generierte fehlerhafte oder verzerrte Inhalte, fehlerhafte Referenzen, Verstöße gegen das Datenschutz- und Urheberrecht oder Plagiate trage.
+
+
+
+## Verantwortung für das vertikale Feature
+
+### Eigenes Feature: Angebotsdetails und Chat
+
+Verantwortlich für die Detailansicht der Angebote und die Chatfunktion innerhalb von HWR Share. Nutzer sollen detaillierte Informationen zu Angeboten einsehen und miteinander kommunizieren können. Außerdem soll die Kommunikation zur Vereinbarung von Übergabetreffen ermöglicht werden.
+
+Die Umsetzung umfasst das Frontend, die Geschäftslogik und die Datenbankanbindung.
+
+## Verantwortung für das Portfolio
+
+### Portfolio D – Produktregeln, Dokumentationsqualität und Repository-Abgabe
+
+Verantwortlich für die Abstimmung gemeinsamer Produktregeln sowie die Qualitätssicherung der Projektdokumentation und die Vorbereitung der Repository-Abgabe.
+
+Zu den Aufgabenbereichen gehören:
+
+- Abstimmung und Dokumentation gemeinsamer Produktregeln
+- Koordination und Pflege der Projektdokumentation
+- Überprüfung der Designentscheidungen
+- Abstimmung der individuellen Beitragsnachweise
+- Kontrolle der README und der Vollständigkeit des Repositorys
+
+## Dokumentation des Projektfortschritts
+
+Die konkreten Umsetzungsschritte, Git-Commits, Testergebnisse und weiteren Arbeitsnachweise werden im Laufe des Projekts ergänzt.

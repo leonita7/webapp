@@ -57,8 +57,3 @@ Zu meinen Aufgabenbereichen gehören:
 - Abstimmung einheitlicher Formulare, Validierungen und Rückmeldungen
 - Überwachung gemeinsamer Code-Konventionen und der Integration
 
----
-
-# Dokumentation des Projektfortschritts
-
-Die konkreten Umsetzungsschritte, Git-Commits, Testergebnisse und weitere Arbeitsnachweise werden im Laufe des Projekts ergänzt.

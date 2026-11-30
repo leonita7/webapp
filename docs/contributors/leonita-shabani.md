@@ -35,23 +35,25 @@ Mir ist bewusst, dass folgendes als Täuschungsversuch gewertet wird und zu eine
 Mir ist weiterhin bewusst, dass ich, sofern ich zur Erstellung dieser Arbeit KI-basierte Hilfsmittel verwendet habe, die Verantwortung für eventuell durch die KI generierte fehlerhafte oder verzerrte Inhalte, fehlerhafte Referenzen, Verstöße gegen das Datenschutz- und Urheberrecht oder Plagiate trage.
 
 
-# Leonita Shabani
+---
 
-## Verantwortung für das vertikale Feature
+## Vertical Feature Ownership
 
 ### Eigenes Feature: Angebotsverwaltung
 
-Verantwortlich für die Verwaltung der Angebote innerhalb von HWR Share. Nutzer sollen eigene Lernmaterialien und Angebote erstellen, bearbeiten und löschen können. Zusätzlich gehört die Validierung der eingegebenen Informationen zum Funktionsumfang.
+Ich bin für die Verwaltung der Angebote innerhalb von HWR-Share verantwortlich. Nutzer sollen Angebote für ihre Lernmaterialien erstellen, bearbeiten und löschen können. Zusätzlich gehört die Validierung der eingegebenen Informationen zu meinem Aufgabenbereich.
 
 Die Umsetzung umfasst das Frontend, die Geschäftslogik und die Datenbankanbindung.
 
-## Verantwortung für das Portfolio
+---
 
-### Portfolio B – App-Umfang und Datenintegration
+## Portfolio Ownership
 
-Verantwortlich für die Abstimmung des Funktionsumfangs der Anwendung und die Koordination der Datenintegration.
+### Portfolio B – App Scope
 
-Zu den Aufgabenbereichen gehören:
+Ich bin in unserem Team für die Abstimmung des Funktionsumfangs der Anwendung und die Koordination der Datenintegration verantwortlich.
+
+Zu meinen Aufgabenbereichen gehören:
 
 - Übertragung der Discovery-Ergebnisse in den App-Umfang
 - Pflege des Wertversprechens

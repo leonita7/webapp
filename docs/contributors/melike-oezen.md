@@ -4,7 +4,7 @@
 
 ### Target grade
 
-Mein Ziel ist es, in diesem Modul eine Note zwischen 1,0 und 1,7 zu erreichen. Dafür möchte ich mich aktiv in das Projekt einbringen, meine Aufgaben sorgfältig bearbeiten und die technischen Inhalte nicht nur umsetzen, sondern auch wirklich verstehen.
+Mein Ziel ist es, in diesem Modul eine Note zwischen 1,0 und 1,7 zu erreichen. Dafür möchte ich mich aktiv in das Projekt einbringen, meine Aufgaben sorgfältig bearbeiten und die technischen Inhalte nicht nur umsetzen, sondern auch wirklich verstehen. 
 
 ### Personal goals
 
@@ -32,4 +32,28 @@ Mir ist bewusst, dass folgendes als Täuschungsversuch gewertet wird und zu eine
 - Die nicht vollständige Offenlegung genutzter KI-Systeme;
 - Jegliche Nutzung von Agentic AI.
 
-Mir ist weiterhin bewusst, dass ich, sofern ich zur Erstellung dieser Arbeit KI-basierte Hilfsmittel verwendet habe, die Verantwortung für eventuell durch die KI generierte fehlerhafte oder verzerrte Inhalte, fehlerhafte Referenzen, Verstöße gegen das Datenschutz- und Urheberrecht oder Plagiate trage.
+Mir ist weiterhin bewusst, dass ich, sofern ich zur Erstellung dieser Arbeit KI-basierte Hilfsmittel verwendet habe, die Verantwortung für eventuell durch die KI generierte fehlerhafte oder verzerrte Inhalte, fehlerhafte Referenzen, Verstöße gegen das Datenschutz- und Urheberrecht oder Plagiate trage. melike2
+
+# Vertical Feature Ownership
+
+## Eigenes Feature: Nutzer und Profile
+
+Ich bin für die nutzerbezogenen Funktionen von HWR Share verantwortlich. Dazu gehören die Registrierung und der Login, die Erstellung und Verwaltung von Nutzerprofilen sowie die Anzeige der eigenen Angebote. Außerdem kümmere ich mich um die zugehörigen Benutzerfunktionen und Berechtigungen.
+
+Die Umsetzung umfasst das Frontend, die Geschäftslogik und die Datenbankanbindung.
+
+---
+
+# Portfolio Ownership
+
+## Portfolio C – Nutzererfahrung und Design- und Code-Konsistenz
+
+Ich bin im Team für die Abstimmung einer einheitlichen Nutzererfahrung sowie für die gestalterische und technische Konsistenz der Anwendung verantwortlich.
+
+Zu meinen Aufgabenbereichen gehören:
+
+- Abstimmung der zentralen Nutzerreise
+- Einheitliche Navigation und Seitenstruktur
+- Abstimmung einheitlicher Formulare, Validierungen und Rückmeldungen
+- Überwachung gemeinsamer Code-Konventionen und der Integration
+

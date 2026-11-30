@@ -34,29 +34,31 @@ Mir ist bewusst, dass folgendes als Täuschungsversuch gewertet wird und zu eine
 
 Mir ist weiterhin bewusst, dass ich, sofern ich zur Erstellung dieser Arbeit KI-basierte Hilfsmittel verwendet habe, die Verantwortung für eventuell durch die KI generierte fehlerhafte oder verzerrte Inhalte, fehlerhafte Referenzen, Verstöße gegen das Datenschutz- und Urheberrecht oder Plagiate trage.
 
-# Melike Özen
+# Vertical Feature Ownership
 
-## Verantwortung für das vertikale Feature
+## Eigenes Feature: Nutzer und Profile
 
-### Eigenes Feature: Nutzer und Profile
-
-Verantwortlich für die nutzerbezogenen Funktionen von HWR Share. Dazu gehören die Registrierung, der Login sowie die Erstellung und Verwaltung von Nutzerprofilen. Auch nutzerbezogene Funktionen und Berechtigungen gehören zu diesem Bereich.
+Ich bin für die nutzerbezogenen Funktionen von HWR Share verantwortlich. Dazu gehören die Registrierung und der Login, die Erstellung und Verwaltung von Nutzerprofilen sowie die Anzeige der eigenen Angebote. Außerdem kümmere ich mich um die zugehörigen Benutzerfunktionen und Berechtigungen.
 
 Die Umsetzung umfasst das Frontend, die Geschäftslogik und die Datenbankanbindung.
 
-## Verantwortung für das Portfolio
+---
 
-### Portfolio C – Nutzererfahrung und Design- und Code-Konsistenz
+# Portfolio Ownership
 
-Verantwortlich für die Abstimmung einer einheitlichen Nutzererfahrung sowie die gestalterische und technische Konsistenz der Anwendung.
+## Portfolio C – Nutzererfahrung und Design- und Code-Konsistenz
 
-Zu den Aufgabenbereichen gehören:
+Ich bin im Team für die Abstimmung einer einheitlichen Nutzererfahrung sowie für die gestalterische und technische Konsistenz der Anwendung verantwortlich.
+
+Zu meinen Aufgabenbereichen gehören:
 
 - Abstimmung der zentralen Nutzerreise
 - Einheitliche Navigation und Seitenstruktur
 - Abstimmung einheitlicher Formulare, Validierungen und Rückmeldungen
 - Überwachung gemeinsamer Code-Konventionen und der Integration
 
-## Dokumentation des Projektfortschritts
+---
 
-Die konkreten Umsetzungsschritte, Git-Commits, Testergebnisse und weiteren Arbeitsnachweise werden im Laufe des Projekts ergänzt.
+# Dokumentation des Projektfortschritts
+
+Die konkreten Umsetzungsschritte, Git-Commits, Testergebnisse und weitere Arbeitsnachweise werden im Laufe des Projekts ergänzt.

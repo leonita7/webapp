@@ -1,4 +1,5 @@
 from flask_wtf import FlaskForm
+from flask_wtf.file import FileField, FileAllowed
 from wtforms.fields import StringField, TextAreaField, SelectField, SubmitField
 from wtforms.validators import InputRequired, Length, Optional
 
@@ -13,4 +14,5 @@ class CreateListingForm(FlaskForm):
         ('exchange', 'Tauschen')
     ], validators=[InputRequired()])
     desired_item = StringField('Gewünschter Tauschartikel', validators=[Optional(), Length(max=200)])
+    image = FileField('Bild', validators=[FileAllowed(['jpg', 'jpeg', 'png'], 'Nur Bilder erlaubt!')])
     submit = SubmitField('Angebot erstellen')

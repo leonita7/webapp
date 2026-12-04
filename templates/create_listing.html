@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}Angebot erstellen{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <h1>Angebot erstellen</h1>
+           <form method="POST" enctype="multipart/form-data">
+        {{ form.hidden_tag() }}
+
+        <div class="mb-3">
+            {{ form.title.label(class="form-label") }}
+            {{ form.title(class="form-control") }}
+        </div>
+        <div class="mb-3">
+            {{ form.description.label(class="form-label") }}
+            {{ form.description(class="form-control", rows=5) }}
+        </div>
+        <div class="mb-3">
+            {{ form.category_id.label(class="form-label") }}
+            {{ form.category_id(class="form-select") }}
+        </div>
+        <div class="mb-3">
+            {{ form.listing_type.label(class="form-label") }}
+            {{ form.listing_type(class="form-select") }}
+        </div>
+        <div class="mb-3">
+            {{ form.desired_item.label(class="form-label") }}
+            {{ form.desired_item(class="form-control") }}
+        </div>
+        <div class="mb-3">
+            {{ form.image.label(class="form-label") }}
+            {{ form.image(class="form-control") }}
+        </div>
+
+        {% for field in form %}
+            {% for error in field.errors %}
+                <p class="text-danger">{{ field.label.text }}: {{ error }}</p>
+            {% endfor %}
+        {% endfor %}
+
+        {{ form.submit(class="btn btn-danger") }}
+           </form>
+</div>
+
+{% endblock %}

@@ -4,7 +4,12 @@ from sqlalchemy import or_
 
 app = Flask(__name__)
 
-from db import db, Listing
+app.config.from_mapping(
+    SECRET_KEY='hwr_share_just_for_dev_environment'
+)
+
+from db import db, Listing, Category
+from forms import CreateListingForm
 
 
 @app.route('/')
@@ -41,3 +46,14 @@ def listings():
     listings = query.all()
 
     return render_template('listings.html', listings=listings)
+
+@app.route('/listings/create/', methods=['GET', 'POST'])
+def create_listing():
+    form = CreateListingForm()
+    categories = db.session.execute(db.select(Category)).scalars().all()
+    form.category_id.choices = [(category.category_id, category.name) for category in categories]
+   
+    if form.validate_on_submit():
+        print('Formular erfolgreich validiert')
+
+    return render_template('create_listing.html', form=form)

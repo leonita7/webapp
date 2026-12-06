@@ -1,5 +1,5 @@
 
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, redirect, url_for
 from sqlalchemy import or_
 
 app = Flask(__name__)
@@ -8,7 +8,7 @@ app.config.from_mapping(
     SECRET_KEY='hwr_share_just_for_dev_environment'
 )
 
-from db import db, Listing, Category
+from db import db, Listing, Category, User
 from forms import CreateListingForm
 
 
@@ -54,6 +54,18 @@ def create_listing():
     form.category_id.choices = [(category.category_id, category.name) for category in categories]
    
     if form.validate_on_submit():
-        print('Formular erfolgreich validiert')
+        listing = Listing(
+            user_id=1,
+            category_id=form.category_id.data,
+            title=form.title.data,
+            description=form.description.data,
+            listing_type=form.listing_type.data,
+            desired_item=form.desired_item.data if form.listing_type.data == 'exchange' else None
+        )
+
+        db.session.add(listing)
+        db.session.commit()
+
+        return redirect(url_for('listings'))
 
     return render_template('create_listing.html', form=form)

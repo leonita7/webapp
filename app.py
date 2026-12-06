@@ -89,3 +89,28 @@ def create_listing():
         return redirect(url_for('listings'))
 
     return render_template('create_listing.html', form=form)
+
+
+@app.route('/listings/<int:listing_id>/edit/', methods=['GET', 'POST'])
+def edit_listing(listing_id):
+    listing = db.get_or_404(Listing, listing_id)
+    form = CreateListingForm(obj=listing)
+
+    categories = db.session.execute(db.select(Category)).scalars().all()
+    form.category_id.choices = [(category.category_id, category.name) for category in categories]
+
+
+    if form.validate_on_submit():
+        listing.title = form.title.data
+        listing.description = form.description.data
+        listing.category_id = form.category_id.data
+        listing.listing_type = form.listing_type.data
+        listing.condition = form.condition.data
+        listing.campus = form.campus.data
+        listing.desired_item = form.desired_item.data if form.listing_type.data == 'exchange' else None
+
+        db.session.commit()
+
+        return redirect(url_for('listings'))
+
+    return render_template('edit_listing.html', form=form, listing=listing)

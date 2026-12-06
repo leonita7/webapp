@@ -41,3 +41,6 @@ def listings():
     listings = query.all()
 
     return render_template('listings.html', listings=listings)
+@app.route('/chat/')
+def chat():
+    return render_template('chat.html')

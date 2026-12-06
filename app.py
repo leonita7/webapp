@@ -1,6 +1,9 @@
 
 from flask import Flask, render_template, request, redirect, url_for
 from sqlalchemy import or_
+import os
+from uuid import uuid4
+from werkzeug.utils import secure_filename
 
 app = Flask(__name__)
 
@@ -8,7 +11,7 @@ app.config.from_mapping(
     SECRET_KEY='hwr_share_just_for_dev_environment'
 )
 
-from db import db, Listing, Category, User
+from db import db, Listing, Category, User, ListingImage
 from forms import CreateListingForm
 
 
@@ -64,6 +67,21 @@ def create_listing():
         )
 
         db.session.add(listing)
+        if form.image.data:
+            image = form.image.data
+            filename = secure_filename(image.filename)
+            filename = str(uuid4()) + '_' + filename
+
+            upload_folder = os.path.join(app.static_folder, 'uploads')
+            os.makedirs(upload_folder, exist_ok=True)
+            image.save(os.path.join(upload_folder, filename))
+            listing_image = ListingImage(
+                listing=listing,
+                image_url='uploads/' + filename
+            )
+
+            db.session.add(listing_image)
+        
         db.session.commit()
 
         return redirect(url_for('listings'))

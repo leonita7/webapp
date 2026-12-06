@@ -37,3 +37,6 @@ class CreateListingForm(FlaskForm):
 
 class EditListingForm(CreateListingForm):
     submit = SubmitField('Änderungen speichern')
+
+class DeleteListingForm(FlaskForm):
+    submit = SubmitField('Angebot löschen')

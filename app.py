@@ -12,7 +12,7 @@ app.config.from_mapping(
 )
 
 from db import db, Listing, Category, User, ListingImage
-from forms import CreateListingForm
+from forms import CreateListingForm, DeleteListingForm
 
 
 @app.route('/')
@@ -113,4 +113,16 @@ def edit_listing(listing_id):
 
         return redirect(url_for('listings'))
 
-    return render_template('edit_listing.html', form=form, listing=listing)
+    return render_template('edit_listing.html', form=form, listing=listing, delete_form=DeleteListingForm())
+
+
+@app.route('/listings/<int:listing_id>/delete/', methods=['POST'])
+def delete_listing(listing_id):
+    listing = db.get_or_404(Listing, listing_id)
+    form = DeleteListingForm()
+
+    if form.validate_on_submit():
+        listing.status = 'deleted'
+        db.session.commit()
+
+    return redirect(url_for('listings'))

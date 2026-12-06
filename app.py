@@ -63,6 +63,8 @@ def create_listing():
             title=form.title.data,
             description=form.description.data,
             listing_type=form.listing_type.data,
+            condition=form.condition.data,
+            campus=form.campus.data,
             desired_item=form.desired_item.data if form.listing_type.data == 'exchange' else None
         )
 

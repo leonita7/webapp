@@ -22,8 +22,18 @@
             {{ form.category_id(class="form-select") }}
         </div>
         <div class="mb-3">
+            {{ form.condition.label(class="form-label") }}
+            {{ form.condition(class="form-select") }}
+        </div>
+        <div class="mb-3">
+            {{ form.campus.label(class="form-label") }}
+            {{ form.campus(class="form-select") }}
+        </div>
+
+        <div class="mb-3">
             {{ form.listing_type.label(class="form-label") }}
             {{ form.listing_type(class="form-select") }}
+
         </div>
         <div class="mb-3">
             {{ form.desired_item.label(class="form-label") }}

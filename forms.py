@@ -9,6 +9,19 @@ class CreateListingForm(FlaskForm):
     description = TextAreaField('Beschreibung', validators=[InputRequired(), Length(max=1000)])
     category_id = SelectField('Kategorie', coerce=int, validators=[InputRequired()])
 
+    condition = SelectField('Zustand', choices=[
+        ('like_new', 'Wie neu'),
+        ('very_good', 'Sehr gut'),
+        ('good', 'Gut'),
+        ('acceptable', 'Akzeptabel')
+    ], validators=[InputRequired()])
+
+    campus = SelectField('Übergabeort (Campus)', choices=[
+        ('schoeneberg', 'Campus Schöneberg'),
+        ('lichtenberg', 'Campus Lichtenberg')
+    ], validators=[InputRequired()])
+
+
     listing_type = SelectField('Angebotsart', choices=[
         ('giveaway', 'Verschenken'),
         ('exchange', 'Tauschen')
@@ -20,3 +33,7 @@ class CreateListingForm(FlaskForm):
     def validate_desired_item(self, field):
         if self.listing_type.data == 'exchange' and not (field.data or '').strip():
             raise ValidationError('Bitte gib einen gewünschten Tauschartikel an.')
+        
+
+class EditListingForm(CreateListingForm):
+    submit = SubmitField('Änderungen speichern')

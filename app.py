@@ -113,8 +113,7 @@ def edit_listing(listing_id):
 
         return redirect(url_for('listings'))
 
-    return render_template('edit_listing.html', form=form, listing=listing, delete_form=DeleteListingForm())
-
+    return render_template('edit_listing.html', form=form, listing=listing)
 
 @app.route('/listings/<int:listing_id>/delete/', methods=['POST'])
 def delete_listing(listing_id):
@@ -126,3 +125,10 @@ def delete_listing(listing_id):
         db.session.commit()
 
     return redirect(url_for('listings'))
+
+@app.route('/listings/<int:listing_id>/delete/confirm/')
+def confirm_delete_listing(listing_id):
+    listing = db.get_or_404(Listing, listing_id)
+    form = DeleteListingForm()
+
+    return render_template('confirm_delete_listing.html', listing=listing, form=form)

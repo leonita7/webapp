@@ -1,9 +1,20 @@
 
+import secrets
 from flask import Flask, render_template
+from flask_login import LoginManager
 
 app = Flask(__name__)
+app.config["SECRET_KEY"] = secrets.token_hex(32)
 
-from db import db
+login_manager = LoginManager(app)
+login_manager.login_view = "login"
+
+from db import db, User
+
+
+@login_manager.user_loader
+def load_user(user_id):
+    return db.session.get(User, int(user_id))
 
 @app.route('/')
 def index():

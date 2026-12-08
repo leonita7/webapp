@@ -1,6 +1,6 @@
 
 import secrets
-from flask import Flask, render_template, request, redirect, url_for
+from flask import Flask, render_template, request, redirect, url_for, abort
 from werkzeug.security import generate_password_hash, check_password_hash
 from flask_login import LoginManager, login_user, logout_user, login_required, current_user
 
@@ -80,7 +80,12 @@ def index():
 @app.route('/profile')
 @login_required
 def profile():
-    return render_template('profile.html', listings=current_user.listings)
+    listings = Listing.query.filter(
+        Listing.user_id == current_user.user_id,
+        Listing.status != 'deleted'
+    ).all()
+
+    return render_template('profile.html', listings=listings)
 
 
 @app.route('/listings/')
@@ -114,6 +119,7 @@ def listings():
     return render_template('listings.html', listings=listings)
 
 @app.route('/listings/create/', methods=['GET', 'POST'])
+@login_required
 def create_listing():
     form = CreateListingForm()
     categories = db.session.execute(db.select(Category)).scalars().all()
@@ -121,7 +127,7 @@ def create_listing():
    
     if form.validate_on_submit():
         listing = Listing(
-            user_id=1,
+            user_id=current_user.user_id,
             category_id=form.category_id.data,
             title=form.title.data,
             description=form.description.data,
@@ -155,8 +161,16 @@ def create_listing():
 
 
 @app.route('/listings/<int:listing_id>/edit/', methods=['GET', 'POST'])
+@login_required
 def edit_listing(listing_id):
     listing = db.get_or_404(Listing, listing_id)
+
+    if listing.user_id != current_user.user_id:
+        abort(403)
+
+    if listing.status == 'deleted':
+        abort(404)
+
     form = CreateListingForm(obj=listing)
 
     categories = db.session.execute(db.select(Category)).scalars().all()
@@ -179,8 +193,16 @@ def edit_listing(listing_id):
     return render_template('edit_listing.html', form=form, listing=listing)
 
 @app.route('/listings/<int:listing_id>/delete/', methods=['POST'])
+@login_required
 def delete_listing(listing_id):
     listing = db.get_or_404(Listing, listing_id)
+
+    if listing.user_id != current_user.user_id:
+        abort(403)
+
+    if listing.status == 'deleted':
+        abort(404)
+
     form = DeleteListingForm()
 
     if form.validate_on_submit():
@@ -190,8 +212,16 @@ def delete_listing(listing_id):
     return redirect(url_for('listings'))
 
 @app.route('/listings/<int:listing_id>/delete/confirm/')
+@login_required
 def confirm_delete_listing(listing_id):
     listing = db.get_or_404(Listing, listing_id)
+
+    if listing.user_id != current_user.user_id:
+        abort(403)
+
+    if listing.status == 'deleted':
+        abort(404)
+
     form = DeleteListingForm()
 
     return render_template('confirm_delete_listing.html', listing=listing, form=form)

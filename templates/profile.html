@@ -50,7 +50,31 @@
                                         <small class="text-secondary">
                                             Status: {{ listing.status }}
                                         </small>
+                                        <div class="dropdown mt-2">
+                                            <button class="btn btn-outline-secondary btn-sm"
+                                                    type="button"
+                                                    data-bs-toggle="dropdown"
+                                                    aria-expanded="false"
+                                                    aria-label="Angebot verwalten">
+                                                ⋮
+                                            </button>
+
+                                            <ul class="dropdown-menu">
+                                                <li>
+                                                <a class="dropdown-item"
+                                                    href="{{ url_for('edit_listing', listing_id=listing.listing_id) }}">
+                                                    Bearbeiten
+                                                </a>
+                                                </li>
+                                                <li>
+                                                <a class="dropdown-item text-danger"
+                                                    href="{{ url_for('confirm_delete_listing', listing_id=listing.listing_id) }}">
+                                                    Löschen
+                                                </a>
+                                                </li>
+                                            </ul>
                                     </div>
+                                        </div>
                                 </article>
                             {% endfor %}
                         {% else %}

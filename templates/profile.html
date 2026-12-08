@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Mein Profil – HWR Share{% endblock %}
+
+{% block content %}
+<div class="min-vh-100 bg-light py-5">
+    <div class="container">
+        <div class="mb-4">
+            <h1 class="fw-bold">Mein Profil</h1>
+            <p class="text-secondary">
+                Verwalte deine Studiendaten und deine eigenen Angebote auf HWR Share.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <section class="card border-0 shadow-sm rounded-4">
+                    <div class="card-body p-4">
+                        <h2 class="h5 fw-bold mb-3">Deine Daten</h2>
+
+                        <p class="mb-3">
+                            <span class="text-secondary">Vor- und Nachname</span><br>
+                            {{ current_user.first_name }} {{ current_user.last_name }}
+                        </p>
+
+                        <p class="mb-0">
+                            <span class="text-secondary">E-Mail-Adresse</span><br>
+                            {{ current_user.email }}
+                        </p>
+                    </div>
+                </section>
+            </div>
+
+            <div class="col-lg-8">
+                <section class="card border-0 shadow-sm rounded-4">
+                    <div class="card-body p-4">
+                        <h2 class="h5 fw-bold mb-3">Meine Angebote</h2>
+
+                        {% if listings %}
+                            {% for listing in listings %}
+                                <article class="card rounded-3 mb-3">
+                                    <div class="card-body">
+                                        <span class="badge bg-danger-subtle text-danger mb-2">
+                                            {{ listing.listing_type }}
+                                        </span>
+                                        <h3 class="h6 fw-bold">{{ listing.title }}</h3>
+                                        <p class="text-secondary mb-2">
+                                            {{ listing.description }}
+                                        </p>
+                                        <small class="text-secondary">
+                                            Status: {{ listing.status }}
+                                        </small>
+                                    </div>
+                                </article>
+                            {% endfor %}
+                        {% else %}
+                            <p class="text-secondary mb-0">
+                                Du hast noch keine Angebote eingestellt.
+                            </p>
+                        {% endif %}
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

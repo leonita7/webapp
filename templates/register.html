@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}Registrieren – HWR Share{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <h1 class="h3 text-center mb-2">Konto bei HWR Share erstellen</h1>
+                    <p class="text-center text-muted mb-4">
+                        Registriere dich mit deiner HWR-E-Mail-Adresse.
+                                            </p>
+                        {% if error %}
+    <div class="alert alert-danger" role="alert">
+        {{ error }}
+    </div>
+{% endif %}
+
+                    <form method="POST">
+                        <div class="mb-3">
+                            <label for="first_name" class="form-label">Vorname</label>
+                            <input type="text" class="form-control" id="first_name"
+                                   name="first_name" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="last_name" class="form-label">Nachname</label>
+                            <input type="text" class="form-control" id="last_name"
+                                   name="last_name" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label">HWR-E-Mail-Adresse</label>
+                            <input type="email" class="form-control" id="email"
+                                   name="email" placeholder="name@stud.hwr-berlin.de" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Passwort</label>
+                            <input type="password" class="form-control" id="password"
+                                   name="password" minlength="8" required>
+                            <div class="form-text">Mindestens 8 Zeichen.</div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="confirm_password" class="form-label">Passwort bestätigen</label>
+                            <input type="password" class="form-control" id="confirm_password"
+                                   name="confirm_password" minlength="8" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-danger w-100">
+                            Konto erstellen
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

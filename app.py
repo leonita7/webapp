@@ -4,6 +4,7 @@ from flask import Flask, render_template, request, redirect, url_for
 from werkzeug.security import generate_password_hash, check_password_hash
 from flask_login import LoginManager, login_user, logout_user, login_required, current_user
 
+from sqlalchemy import or_
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = secrets.token_hex(32)
@@ -11,7 +12,7 @@ app.config["SECRET_KEY"] = secrets.token_hex(32)
 login_manager = LoginManager(app)
 login_manager.login_view = "login"
 
-from db import db, User
+from db import db, User, Listing
 
 
 @login_manager.user_loader
@@ -78,11 +79,32 @@ def profile():
     return render_template('profile.html', listings=current_user.listings)
 
 
+@app.route('/listings/')
+def listings():
 
-@app.route('/lists/')
-def lists():
-    return 'Todo: implement business logic to show all to-do lists'
+    suche = request.args.get('suche', '').strip()
+    art = request.args.get('art', '')
 
-@app.route('/lists/<int:id>')
-def list(id):
-    return 'Todo: implement business logic to show all to-dos of a particular list'
+    query = Listing.query.filter_by(status='available')
+
+    if suche:
+        query = query.filter(
+            or_(
+                Listing.title.ilike(f'%{suche}%'),
+                Listing.description.ilike(f'%{suche}%')
+            )
+        )
+
+    if art:
+        query = query.filter_by(listing_type=art)
+
+    sortierung = request.args.get('sortierung', 'neueste')
+
+    if sortierung == 'aelteste':
+        query = query.order_by(Listing.listing_id.asc())
+    else:
+        query = query.order_by(Listing.listing_id.desc())
+
+    listings = query.all()
+
+    return render_template('listings.html', listings=listings)

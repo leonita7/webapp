@@ -37,3 +37,31 @@ Mir ist bewusst, dass folgendes als Täuschungsversuch gewertet wird und zu eine
 - Jegliche Nutzung von Agentic AI.
 
 Mir ist weiterhin bewusst, dass ich, sofern ich zur Erstellung dieser Arbeit KI-basierte Hilfsmittel verwendet habe, die Verantwortung für eventuell durch die KI generierte fehlerhafte oder verzerrte Inhalte, fehlerhafte Referenzen, Verstöße gegen das Datenschutz- und Urheberrecht oder Plagiate trage.
+
+
+
+## Verantwortung für das vertikale Feature
+
+### Eigenes Feature: Angebotsdetails und Chat
+
+Verantwortlich für die Detailansicht der Angebote und die Chatfunktion innerhalb von HWR Share. Nutzer sollen detaillierte Informationen zu Angeboten einsehen und miteinander kommunizieren können. Außerdem soll die Kommunikation zur Vereinbarung von Übergabetreffen ermöglicht werden.
+
+Die Umsetzung umfasst das Frontend, die Geschäftslogik und die Datenbankanbindung.
+
+## Verantwortung für das Portfolio
+
+### Portfolio D – Produktregeln, Dokumentationsqualität und Repository-Abgabe
+
+Verantwortlich für die Abstimmung gemeinsamer Produktregeln sowie die Qualitätssicherung der Projektdokumentation und die Vorbereitung der Repository-Abgabe.
+
+Zu den Aufgabenbereichen gehören:
+
+- Abstimmung und Dokumentation gemeinsamer Produktregeln
+- Koordination und Pflege der Projektdokumentation
+- Überprüfung der Designentscheidungen
+- Abstimmung der individuellen Beitragsnachweise
+- Kontrolle der README und der Vollständigkeit des Repositorys
+
+## Dokumentation des Projektfortschritts
+
+Die konkreten Umsetzungsschritte, Git-Commits, Testergebnisse und weiteren Arbeitsnachweise werden im Laufe des Projekts ergänzt.

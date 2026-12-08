@@ -1,0 +1,137 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h1>Marktplatz</h1>
+    <p>Entdecke Angebote von anderen Studierenden.</p>
+
+    <!-- Suche und Filter -->
+    <form method="GET" action="{{ url_for('listings') }}">
+
+        <!-- Suchleiste -->
+        <div class="mb-4">
+            <div class="input-group">
+                <input
+                    type="text"
+                    name="suche"
+                    class="form-control"
+                    placeholder="Wonach suchst du?"
+                    value="{{ request.args.get('suche', '') }}"
+                >
+
+                <button type="submit" class="btn btn-danger">
+                    Suchen
+                </button>
+            </div>
+        </div>
+
+        <!-- Kategorien -->
+        <div class="mb-4">
+
+            <button type="submit" name="art" value=""
+                    class="btn btn-danger">
+                Alle
+            </button>
+
+            <button type="submit" name="art" value="Tauschen"
+                    class="btn btn-outline-danger">
+                Tauschen
+            </button>
+
+            <button type="submit" name="art" value="Verschenken"
+                    class="btn btn-outline-danger">
+                Verschenken
+            </button>
+
+        </div>
+
+        <!-- Sortierung -->
+        <div class="mb-4">
+
+            <select
+                name="sortierung"
+                class="form-select"
+                onchange="this.form.submit()"
+            >
+
+                <option value="neueste"
+                    {% if request.args.get('sortierung', 'neueste') == 'neueste' %}selected{% endif %}>
+                    Neueste zuerst
+                </option>
+
+                <option value="aelteste"
+                    {% if request.args.get('sortierung') == 'aelteste' %}selected{% endif %}>
+                    Älteste zuerst
+                </option>
+
+            </select>
+
+        </div>
+
+    </form>
+
+    <!-- Angebotsübersicht -->
+    <h2>Aktuelle Angebote</h2>
+
+    <div class="row">
+
+        {% for listing in listings %}
+
+        <div class="col-md-4 col-lg-3 mb-4">
+
+            <div class="card h-100">
+
+                {% if listing.images %}
+
+                    <img
+                        src="{{ listing.images[0].image_url }}"
+                        class="card-img-top"
+                        alt="{{ listing.title }}"
+                        style="height: 180px; width: 100%; object-fit: contain;"
+                    >
+
+                {% else %}
+
+                    <div class="bg-light d-flex align-items-center justify-content-center"
+                         style="height: 180px;">
+                        <span class="text-muted">
+                            Kein Bild vorhanden
+                        </span>
+                    </div>
+
+                {% endif %}
+
+                <div class="card-body">
+
+                    <h5 class="card-title">
+                        {{ listing.title }}
+                    </h5>
+
+                    <p class="card-text">
+                        {{ listing.description }}
+                    </p>
+
+                    <span class="badge bg-danger">
+                        {{ listing.listing_type }}
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% else %}
+
+            <p>Noch keine passenden Angebote vorhanden.</p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

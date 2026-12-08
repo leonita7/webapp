@@ -7,6 +7,10 @@
 <div class="container mt-5">
     <h1>Willkommen bei HWR Share!</h1>
     <p>Unsere Plattform für Studierende der HWR Berlin.</p>
+    {% if current_user.is_authenticated %}
+<p>Angemeldet als {{ current_user.email }}</p>
+<p><a href="{{ url_for('logout') }}">Abmelden</a></p>
+{% endif %}
 </div>
 
 {% endblock %}

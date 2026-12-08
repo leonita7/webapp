@@ -1,5 +1,6 @@
 import click
 from flask_sqlalchemy import SQLAlchemy
+from flask_login import UserMixin
 from sqlalchemy import orm
 from app import app
 
@@ -9,13 +10,14 @@ db = SQLAlchemy()
 db.init_app(app)
 
 
-class User(db.Model):
+class User(UserMixin, db.Model):
     user_id = db.Column(db.Integer, primary_key=True)
     first_name = db.Column(db.String, nullable=False)
     last_name = db.Column(db.String, nullable=False)
     email = db.Column(db.String, unique=True, nullable=False)
     password_hash = db.Column(db.String, nullable=False)
-
+    def get_id(self):
+        return str(self.user_id)
     listings = db.relationship('Listing', back_populates='user')
     favorites = db.relationship('Listing', secondary='favorite', back_populates='favorited_by')
     conversations = db.relationship('Conversation', back_populates='interested_user')

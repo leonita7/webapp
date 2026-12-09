@@ -87,7 +87,7 @@
                 {% if listing.images %}
 
                     <img
-                        src="{{ listing.images[0].image_url }}"
+                        src="{{ url_for('static', filename=listing.images[0].image_url) }}"
                         class="card-img-top"
                         alt="{{ listing.title }}"
                         style="height: 180px; width: 100%; object-fit: contain;"
@@ -113,9 +113,24 @@
                     <p class="card-text">
                         {{ listing.description }}
                     </p>
+                    {% if listing.condition %}
+                        <p class="card-text">
+                            Zustand: {{ {'like_new': 'Wie neu', 'very_good': 'Sehr gut', 'good': 'Gut', 'acceptable': 'Akzeptabel'}.get(listing.condition) }}
+                        </p>
+                    {% endif %}
 
+                    {% if listing.campus %}
+                        <p class="card-text">
+                            Übergabeort: {{ {'schoeneberg': 'Campus Schöneberg', 'lichtenberg': 'Campus Lichtenberg'}.get(listing.campus) }}
+                        </p>
+                    {% endif %}
+                        
                     <span class="badge bg-danger">
-                        {{ listing.listing_type }}
+                        {% if listing.listing_type == 'giveaway' %}
+                            Verschenken
+                        {% elif listing.listing_type == 'exchange' %}
+                             Tauschen
+                        {% endif %}
                     </span>
                         {% if current_user.is_authenticated %}
                             {% if listing in current_user.favorites %}

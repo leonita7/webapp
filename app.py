@@ -1,6 +1,6 @@
 
 import secrets
-from flask import Flask, render_template, request, redirect, url_for
+from flask import Flask, render_template, request, redirect, url_for, abort
 from werkzeug.security import generate_password_hash, check_password_hash
 from flask_login import LoginManager, login_user, logout_user, login_required, current_user
 
@@ -13,6 +13,7 @@ login_manager = LoginManager(app)
 login_manager.login_view = "login"
 
 from db import db, User, Listing
+from favorite_forms import FavoriteForm
 
 
 @login_manager.user_loader
@@ -106,5 +107,69 @@ def listings():
         query = query.order_by(Listing.listing_id.desc())
 
     listings = query.all()
+    form = FavoriteForm()
 
-    return render_template('listings.html', listings=listings)
+    return render_template('listings.html', listings=listings, form=form)
+
+
+@app.route('/favorites/')
+@login_required
+def favorites():
+    listings = [
+        listing for listing in current_user.favorites
+        if listing.status == 'available'
+    ]
+
+    form = FavoriteForm()
+
+    return render_template('favorites.html', listings=listings, form=form)
+
+
+@app.route('/favorites/<int:listing_id>/add/', methods=['POST'])
+@login_required
+def add_favorite(listing_id):
+    form = FavoriteForm()
+
+    if not form.validate_on_submit():
+        abort(400)
+
+    listing = db.get_or_404(Listing, listing_id)
+
+    if listing.status != 'available':
+        abort(404)
+
+    if listing not in current_user.favorites:
+        current_user.favorites.append(listing)
+        db.session.commit()
+
+    return redirect(url_for('listings'))
+
+@app.route('/favorites/<int:listing_id>/remove/', methods=['POST'])
+@login_required
+def remove_favorite(listing_id):
+    form = FavoriteForm()
+
+    if not form.validate_on_submit():
+        abort(400)
+
+    listing = db.get_or_404(Listing, listing_id)
+
+    if listing in current_user.favorites:
+        current_user.favorites.remove(listing)
+        db.session.commit()
+
+    return redirect(url_for('favorites'))
+
+
+@app.route('/favorites/clear/', methods=['POST'])
+@login_required
+def clear_favorites():
+    form = FavoriteForm()
+
+    if not form.validate_on_submit():
+        abort(400)
+
+    current_user.favorites.clear()
+    db.session.commit()
+
+    return redirect(url_for('favorites'))

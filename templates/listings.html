@@ -87,7 +87,7 @@
                 {% if listing.images %}
 
                     <img
-                        src="{{ listing.images[0].image_url }}"
+                        src="{% if listing.images[0].image_url.startswith('/static/') %}{{ listing.images[0].image_url }}{% else %}{{ url_for('static', filename=listing.images[0].image_url) }}{% endif %}"
                         class="card-img-top"
                         alt="{{ listing.title }}"
                         style="height: 180px; width: 100%; object-fit: contain;"

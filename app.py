@@ -48,7 +48,7 @@ def register():
         db.session.add(new_user)
         db.session.commit()
 
-        return redirect(url_for('index'))
+        return redirect(url_for('listings'))
 
     return render_template('register.html')
 @app.route('/login', methods=['GET', 'POST'])
@@ -66,7 +66,7 @@ def login():
             if next_page and next_page.startswith('/') and not next_page.startswith('//'):
                 return redirect(next_page)
 
-            return redirect(url_for('index'))
+            return redirect(url_for('listings'))
 
         return render_template('login.html', error='E-Mail-Adresse oder Passwort ist falsch.')
     return render_template('login.html')

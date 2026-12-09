@@ -69,6 +69,29 @@
                         {{ listing.category.name }}
                     </p>
                     <h5>{{ listing.title }}</h5>
+                    {% if listing.campus %}
+                        <p class="text-muted small mb-1">
+                            {% if listing.campus == 'schoeneberg' %}
+                                Campus Schöneberg
+                            {% elif listing.campus == 'lichtenberg' %}
+                                Campus Lichtenberg
+                            {% endif %}
+                        </p>
+                    {% endif %}
+                    {% if listing.condition %}
+                        <p class="text-muted small mb-1">
+                            Zustand:
+                            {% if listing.condition == 'like_new' %}
+                                Wie neu
+                            {% elif listing.condition == 'very_good' %}
+                                Sehr gut
+                            {% elif listing.condition == 'good' %}
+                                Gut
+                            {% elif listing.condition == 'acceptable' %}
+                                Akzeptabel
+                            {% endif %}
+                        </p>
+                    {% endif %}
                     <p>{{ listing.description }}</p>
                     <p class="text-muted small">
                         Anbieter: {{ listing.user.first_name }} {{ listing.user.last_name }}

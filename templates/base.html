@@ -13,7 +13,25 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
+<nav class="navbar bg-white border-bottom">
+    <div class="container">
+        <a class="navbar-brand fw-bold text-danger" href="{{ url_for('index') }}">
+            HWR Share
+        </a>
 
+        <div class="navbar-nav ms-auto flex-row gap-3">
+            <a class="nav-link" href="{{ url_for('index') }}">Startseite</a>
+
+            {% if current_user.is_authenticated %}
+                <a class="nav-link" href="{{ url_for('profile') }}">Mein Profil</a>
+                <a class="nav-link text-danger" href="{{ url_for('logout') }}">Abmelden</a>
+            {% else %}
+                <a class="nav-link" href="{{ url_for('login') }}">Anmelden</a>
+                <a class="nav-link text-danger" href="{{ url_for('register') }}">Registrieren</a>
+            {% endif %}
+        </div>
+    </div>
+</nav>
     <main>
         {% block content %}{% endblock %}
     </main>

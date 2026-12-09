@@ -40,6 +40,8 @@ class Listing(db.Model):
     listing_type = db.Column(db.String, nullable=False)
     desired_item = db.Column(db.String)
     status = db.Column(db.String, default='available', nullable=False)
+    condition = db.Column(db.String)
+    campus = db.Column(db.String)
 
     user = db.relationship('User', back_populates='listings')
     category = db.relationship('Category', back_populates='listings')

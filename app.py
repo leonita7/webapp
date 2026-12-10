@@ -17,6 +17,7 @@ login_manager.login_view = "login"
 
 from db import db, User, Listing, Category, ListingImage, ListingStatus
 from forms import CreateListingForm, DeleteListingForm
+from favorite_forms import FavoriteForm
 
 
 @login_manager.user_loader
@@ -115,8 +116,43 @@ def listings():
         query = query.order_by(Listing.listing_id.desc())
 
     listings = query.all()
+    form = FavoriteForm()
 
-    return render_template('listings.html', listings=listings)
+
+    return render_template('listings.html', listings=listings, form=form)
+
+
+@app.route('/favorites/')
+@login_required
+def favorites():
+    listings = [
+        listing for listing in current_user.favorites
+        if listing.status.name == 'available'
+    ]
+
+    form = FavoriteForm()
+
+    return render_template('favorites.html', listings=listings, form=form)
+
+
+@app.route('/favorites/<int:listing_id>/add/', methods=['POST'])
+@login_required
+def add_favorite(listing_id):
+    form = FavoriteForm()
+
+    if not form.validate_on_submit():
+        abort(400)
+
+    listing = db.get_or_404(Listing, listing_id)
+
+    if listing.status.name != 'available':
+        abort(404)
+
+    if listing not in current_user.favorites:
+        current_user.favorites.append(listing)
+        db.session.commit()
+
+    return redirect(url_for('listings'))
 
 @app.route('/listings/create/', methods=['GET', 'POST'])
 @login_required
@@ -124,7 +160,6 @@ def create_listing():
     form = CreateListingForm()
     categories = db.session.execute(db.select(Category)).scalars().all()
     form.category_id.choices = [(category.category_id, category.name) for category in categories]
-   
     if form.validate_on_submit():
         available_status = db.session.execute(
             db.select(ListingStatus).filter_by(name='available')
@@ -156,7 +191,6 @@ def create_listing():
             )
 
             db.session.add(listing_image)
-        
         db.session.commit()
 
         return redirect(url_for('listings'))
@@ -218,6 +252,35 @@ def delete_listing(listing_id):
 
     return redirect(url_for('listings'))
 
+@app.route('/favorites/<int:listing_id>/remove/', methods=['POST'])
+@login_required
+def remove_favorite(listing_id):
+    form = FavoriteForm()
+
+    if not form.validate_on_submit():
+        abort(400)
+
+    listing = db.get_or_404(Listing, listing_id)
+
+    if listing in current_user.favorites:
+        current_user.favorites.remove(listing)
+        db.session.commit()
+
+    return redirect(url_for('favorites'))
+
+
+@app.route('/favorites/clear/', methods=['POST'])
+@login_required
+def clear_favorites():
+    form = FavoriteForm()
+
+    if not form.validate_on_submit():
+        abort(400)
+
+    current_user.favorites.clear()
+    db.session.commit()
+
+    return redirect(url_for('favorites'))
 @app.route('/listings/<int:listing_id>/delete/confirm/')
 @login_required
 def confirm_delete_listing(listing_id):

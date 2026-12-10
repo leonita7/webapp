@@ -1,12 +1,98 @@
+
 {% extends "base.html" %}
 
 {% block title %}Startseite – HWR Share{% endblock %}
 
 {% block content %}
 
-<div class="container mt-5">
-    <h1>Willkommen bei HWR Share!</h1>
-    <p>Unsere Plattform für Studierende der HWR Berlin.</p>
-</div>
+<!-- Hero-Bereich -->
+<section class="hero-section">
+    <div class="hero-container">
+        <div class="hero-text">
+            <h1>
+                Studienmaterialien<br>
+                tauschen oder<br>
+                verschenken
+            </h1>
+
+            <p>
+                Finde gebrauchte Bücher, Taschenrechner und weitere
+                Studienmaterialien oder teile deine eigenen Angebote
+                mit anderen Studierenden.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="/login" class="btn-primary-custom">Anmelden</a>
+                <a href="/register" class="btn-secondary-custom">Registrieren</a>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <img
+                src="{{ url_for('static', filename='images/startseite.png') }}"
+                alt="Studienmaterialien von HWR Share"
+                class="hero-main-image"
+            >
+        </div>
+    </div>
+</section>
+
+<!-- Wie funktioniert's? -->
+<section class="how-section">
+    <div class="section-container">
+        <h2>Wie funktioniert's?</h2>
+
+        <div class="how-cards">
+            <div class="how-card">
+                <div class="how-icon">⌕</div>
+                <h3>Angebote entdecken</h3>
+                <p>Finde passende Studienmaterialien für dein Studium.</p>
+            </div>
+
+            <div class="how-card">
+                <div class="how-icon">▤</div>
+                <h3>Kontakt aufnehmen</h3>
+                <p>Nimm Kontakt zu anderen Studierenden auf und tauscht euch aus.</p>
+            </div>
+
+            <div class="how-card">
+                <div class="how-icon">⇄</div>
+                <h3>Tauschen oder verschenken</h3>
+                <p>Gib nicht mehr benötigte Materialien weiter oder finde etwas Neues.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Registrierungsbereich -->
+<section class="join-section">
+    <div class="join-container">
+        <h2>
+            Mach mit und werde Teil des<br>
+            studentischen Marktplatzes!
+        </h2>
+
+        <a href="/register" class="btn-primary-custom">
+            Jetzt registrieren
+        </a>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="home-footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <span class="footer-logo-icon">H</span>
+            <span>HWR Share · HWR Berlin</span>
+        </div>
+
+        <div class="footer-links">
+            <a href="#">Impressum</a>
+            <a href="#">Datenschutz</a>
+        </div>
+    </div>
+</footer>
 
 {% endblock %}
+```
+

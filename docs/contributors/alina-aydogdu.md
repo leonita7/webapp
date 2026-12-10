@@ -57,3 +57,13 @@ Zu den Aufgabenbereichen gehören:
 - Auswertung der Nutzerforschung und Identifikation von Wissenslücken
 - Definition des API-Zwecks
 - Abstimmung und Überprüfung der API-Funktionalität
+
+
+## AI Directory
+
+
+| #   | AI Tool | Purpose of Use | Affected Sections (Code + Docs) | Remarks, Procedure, Prompts |
+| :-- | :--     | :--            | :--                             | :--                         |
+| 01  |         |                |                                 |                             |
+| 02  |         |                |                                 |                             |
+| ... |         |                |                                 |                             |

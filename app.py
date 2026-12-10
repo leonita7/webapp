@@ -15,7 +15,7 @@ app.config["SECRET_KEY"] = secrets.token_hex(32)
 login_manager = LoginManager(app)
 login_manager.login_view = "login"
 
-from db import db, User, Listing, Category, ListingImage
+from db import db, User, Listing, Category, ListingImage, ListingStatus
 from forms import CreateListingForm, DeleteListingForm
 
 
@@ -48,7 +48,7 @@ def register():
         db.session.add(new_user)
         db.session.commit()
 
-        return redirect(url_for('index'))
+        return redirect(url_for('listings'))
 
     return render_template('register.html')
 @app.route('/login', methods=['GET', 'POST'])
@@ -66,7 +66,7 @@ def login():
             if next_page and next_page.startswith('/') and not next_page.startswith('//'):
                 return redirect(next_page)
 
-            return redirect(url_for('index'))
+            return redirect(url_for('listings'))
 
         return render_template('login.html', error='E-Mail-Adresse oder Passwort ist falsch.')
     return render_template('login.html')
@@ -126,9 +126,13 @@ def create_listing():
     form.category_id.choices = [(category.category_id, category.name) for category in categories]
    
     if form.validate_on_submit():
+        available_status = db.session.execute(
+            db.select(ListingStatus).filter_by(name='available')
+        ).scalar_one()
         listing = Listing(
             user_id=current_user.user_id,
             category_id=form.category_id.data,
+            status_id=available_status.status_id,
             title=form.title.data,
             description=form.description.data,
             listing_type=form.listing_type.data,
@@ -168,7 +172,7 @@ def edit_listing(listing_id):
     if listing.user_id != current_user.user_id:
         abort(403)
 
-    if listing.status == 'deleted':
+    if listing.status.name == 'deleted':
         abort(404)
 
     form = CreateListingForm(obj=listing)
@@ -200,13 +204,16 @@ def delete_listing(listing_id):
     if listing.user_id != current_user.user_id:
         abort(403)
 
-    if listing.status == 'deleted':
+    if listing.status.name == 'deleted':
         abort(404)
 
     form = DeleteListingForm()
 
     if form.validate_on_submit():
-        listing.status = 'deleted'
+        deleted_status = db.session.execute(
+            db.select(ListingStatus).filter_by(name='deleted')
+        ).scalar_one()
+        listing.status_id = deleted_status.status_id
         db.session.commit()
 
     return redirect(url_for('listings'))
@@ -219,7 +226,7 @@ def confirm_delete_listing(listing_id):
     if listing.user_id != current_user.user_id:
         abort(403)
 
-    if listing.status == 'deleted':
+    if listing.status.name == 'deleted':
         abort(404)
 
     form = DeleteListingForm()

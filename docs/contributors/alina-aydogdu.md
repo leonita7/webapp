@@ -64,6 +64,6 @@ Zu den Aufgabenbereichen gehören:
 
 | #   | AI Tool | Purpose of Use | Affected Sections (Code + Docs) | Remarks, Procedure, Prompts |
 | :-- | :--     | :--            | :--                             | :--                         |
-| 01  |         |                |                                 |                             |
+| 01  |  Stitch (Google Labs),https://stitch.google.com       |                |                                 |                             |
 | 02  |         |                |                                 |                             |
 | ... |         |                |                                 |                             |

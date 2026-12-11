@@ -32,17 +32,17 @@
         <div class="mb-4">
 
             <button type="submit" name="art" value=""
-                    class="btn btn-danger">
+                    class="btn {% if not request.args.get('art') %}btn-danger{% else %}btn-outline-danger{% endif %}">
                 Alle
             </button>
 
             <button type="submit" name="art" value="Tauschen"
-                    class="btn btn-outline-danger">
+                    class="btn {% if request.args.get('art') == 'Tauschen' %}btn-danger{% else %}btn-outline-danger{% endif %}">
                 Tauschen
             </button>
 
             <button type="submit" name="art" value="Verschenken"
-                    class="btn btn-outline-danger">
+                    class="btn {% if request.args.get('art') == 'Verschenken' %}btn-danger{% else %}btn-outline-danger{% endif %}">
                 Verschenken
             </button>
 
@@ -113,6 +113,7 @@
                     <p class="card-text">
                         {{ listing.description }}
                     </p>
+
                     {% if listing.condition %}
                         <p class="card-text">
                             Zustand: {{ {'like_new': 'Wie neu', 'very_good': 'Sehr gut', 'good': 'Gut', 'acceptable': 'Akzeptabel'}.get(listing.condition) }}
@@ -124,12 +125,13 @@
                             Übergabeort: {{ {'schoeneberg': 'Campus Schöneberg', 'lichtenberg': 'Campus Lichtenberg'}.get(listing.campus) }}
                         </p>
                     {% endif %}
-                        
+
+                    <!-- Angebotsart -->
                     <span class="badge bg-danger">
-                        {% if listing.listing_type == 'giveaway' %}
+                        {% if listing.listing_type in ['giveaway', 'Verschenken', 'verschenken'] %}
                             Verschenken
-                        {% elif listing.listing_type == 'exchange' %}
-                             Tauschen
+                        {% elif listing.listing_type in ['exchange', 'Tauschen', 'tauschen'] %}
+                            Tauschen
                         {% endif %}
                     </span>
 

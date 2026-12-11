@@ -12,7 +12,7 @@ app.config["SECRET_KEY"] = secrets.token_hex(32)
 login_manager = LoginManager(app)
 login_manager.login_view = "login"
 
-from db import db, User, Listing
+from db import db, User, Listing, ListingStatus
 
 
 @login_manager.user_loader
@@ -76,8 +76,12 @@ def index():
 @app.route('/profile')
 @login_required
 def profile():
-    return render_template('profile.html', listings=current_user.listings)
+    listings = Listing.query.join(ListingStatus).filter(
+        Listing.user_id == current_user.user_id,
+        ListingStatus.name != 'deleted'
+    ).all()
 
+    return render_template('profile.html', listings=listings)
 
 @app.route('/listings/')
 def listings():
@@ -85,7 +89,9 @@ def listings():
     suche = request.args.get('suche', '').strip()
     art = request.args.get('art', '')
 
-    query = Listing.query.filter_by(status='available')
+    query = Listing.query.join(ListingStatus).filter(
+    ListingStatus.name.in_(['available', 'reserved'])
+    )
 
     if suche:
         query = query.filter(
@@ -96,7 +102,7 @@ def listings():
         )
 
     if art:
-        query = query.filter_by(listing_type=art)
+       query = query.filter(Listing.listing_type == art)
 
     sortierung = request.args.get('sortierung', 'neueste')
 

@@ -30,6 +30,11 @@ class Category(db.Model):
 
     listings = db.relationship('Listing', back_populates='category')
 
+class ListingStatus(db.Model):
+    status_id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String, unique=True, nullable=False)
+
+    listings = db.relationship('Listing', back_populates='status')
 
 class Listing(db.Model):
     listing_id = db.Column(db.Integer, primary_key=True)
@@ -39,8 +44,12 @@ class Listing(db.Model):
     description = db.Column(db.Text, nullable=False)
     listing_type = db.Column(db.String, nullable=False)
     desired_item = db.Column(db.String)
-    status = db.Column(db.String, default='available', nullable=False)
-
+    status_id = db.Column(
+    db.Integer,
+    db.ForeignKey('listing_status.status_id'),
+    nullable=False
+)
+    status = db.relationship('ListingStatus', back_populates='listings')
     user = db.relationship('User', back_populates='listings')
     category = db.relationship('Category', back_populates='listings')
     favorited_by = db.relationship('User', secondary='favorite', back_populates='favorites')

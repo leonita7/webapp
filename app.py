@@ -94,7 +94,9 @@ def listings():
     suche = request.args.get('suche', '').strip()
     art = request.args.get('art', '')
 
-    query = Listing.query.filter_by(status='available')
+    query = Listing.query.join(ListingStatus).filter(
+        ListingStatus.name.in_(['available', 'reserved'])
+    )
 
     if suche:
         query = query.filter(
@@ -104,8 +106,15 @@ def listings():
             )
         )
 
-    if art:
-        query = query.filter_by(listing_type=art)
+    if art in ['Tauschen', 'tauschen', 'exchange']:
+        query = query.filter(
+            Listing.listing_type.in_(['Tauschen', 'tauschen', 'exchange'])
+        )
+
+    elif art in ['Verschenken', 'verschenken', 'giveaway']:
+        query = query.filter(
+            Listing.listing_type.in_(['Verschenken', 'verschenken', 'giveaway'])
+        )
 
     sortierung = request.args.get('sortierung', 'neueste')
 
@@ -117,7 +126,6 @@ def listings():
     listings = query.all()
 
     return render_template('listings.html', listings=listings)
-
 @app.route('/listings/create/', methods=['GET', 'POST'])
 @login_required
 def create_listing():

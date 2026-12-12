@@ -31,6 +31,13 @@ class Category(db.Model):
     listings = db.relationship('Listing', back_populates='category')
 
 
+class ListingStatus(db.Model):
+    status_id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String, unique=True, nullable=False)
+
+    listings = db.relationship('Listing', back_populates='status')
+
+
 class Listing(db.Model):
     listing_id = db.Column(db.Integer, primary_key=True)
     user_id = db.Column(db.Integer, db.ForeignKey('user.user_id'), nullable=False)
@@ -39,12 +46,13 @@ class Listing(db.Model):
     description = db.Column(db.Text, nullable=False)
     listing_type = db.Column(db.String, nullable=False)
     desired_item = db.Column(db.String)
-    status = db.Column(db.String, default='available', nullable=False)
+    status_id = db.Column(db.Integer, db.ForeignKey('listing_status.status_id'), nullable=False)
     condition = db.Column(db.String)
     campus = db.Column(db.String)
 
     user = db.relationship('User', back_populates='listings')
     category = db.relationship('Category', back_populates='listings')
+    status = db.relationship('ListingStatus', back_populates='listings')
     favorited_by = db.relationship('User', secondary='favorite', back_populates='favorites')
     images = db.relationship('ListingImage', back_populates='listing')
     conversations = db.relationship('Conversation', back_populates='listing')
@@ -90,3 +98,13 @@ class Message(db.Model):
 
 with app.app_context():
     db.create_all()
+
+    for name in ['available', 'reserved', 'completed', 'deleted']:
+        status = db.session.execute(
+            db.select(ListingStatus).filter_by(name=name)
+        ).scalar_one_or_none()
+
+        if status is None:
+            db.session.add(ListingStatus(name=name))
+
+    db.session.commit()

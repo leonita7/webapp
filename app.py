@@ -15,7 +15,7 @@ app.config["SECRET_KEY"] = secrets.token_hex(32)
 login_manager = LoginManager(app)
 login_manager.login_view = "login"
 
-from db import db, User, Listing, Category, ListingImage
+from db import db, User, Listing, Category, ListingImage, ListingStatus
 from forms import CreateListingForm, DeleteListingForm
 
 
@@ -94,7 +94,9 @@ def listings():
     suche = request.args.get('suche', '').strip()
     art = request.args.get('art', '')
 
-    query = Listing.query.filter_by(status='available')
+    query = Listing.query.join(ListingStatus).filter(
+        ListingStatus.name.in_(['available', 'reserved'])
+    )
 
     if suche:
         query = query.filter(
@@ -104,8 +106,15 @@ def listings():
             )
         )
 
-    if art:
-        query = query.filter_by(listing_type=art)
+    if art in ['Tauschen', 'tauschen', 'exchange']:
+        query = query.filter(
+            Listing.listing_type.in_(['Tauschen', 'tauschen', 'exchange'])
+        )
+
+    elif art in ['Verschenken', 'verschenken', 'giveaway']:
+        query = query.filter(
+            Listing.listing_type.in_(['Verschenken', 'verschenken', 'giveaway'])
+        )
 
     sortierung = request.args.get('sortierung', 'neueste')
 
@@ -117,7 +126,6 @@ def listings():
     listings = query.all()
 
     return render_template('listings.html', listings=listings)
-
 @app.route('/listings/create/', methods=['GET', 'POST'])
 @login_required
 def create_listing():
@@ -126,9 +134,13 @@ def create_listing():
     form.category_id.choices = [(category.category_id, category.name) for category in categories]
    
     if form.validate_on_submit():
+        available_status = db.session.execute(
+            db.select(ListingStatus).filter_by(name='available')
+        ).scalar_one()
         listing = Listing(
             user_id=current_user.user_id,
             category_id=form.category_id.data,
+            status_id=available_status.status_id,
             title=form.title.data,
             description=form.description.data,
             listing_type=form.listing_type.data,
@@ -168,7 +180,7 @@ def edit_listing(listing_id):
     if listing.user_id != current_user.user_id:
         abort(403)
 
-    if listing.status == 'deleted':
+    if listing.status.name == 'deleted':
         abort(404)
 
     form = CreateListingForm(obj=listing)
@@ -200,13 +212,16 @@ def delete_listing(listing_id):
     if listing.user_id != current_user.user_id:
         abort(403)
 
-    if listing.status == 'deleted':
+    if listing.status.name == 'deleted':
         abort(404)
 
     form = DeleteListingForm()
 
     if form.validate_on_submit():
-        listing.status = 'deleted'
+        deleted_status = db.session.execute(
+            db.select(ListingStatus).filter_by(name='deleted')
+        ).scalar_one()
+        listing.status_id = deleted_status.status_id
         db.session.commit()
 
     return redirect(url_for('listings'))
@@ -219,7 +234,7 @@ def confirm_delete_listing(listing_id):
     if listing.user_id != current_user.user_id:
         abort(403)
 
-    if listing.status == 'deleted':
+    if listing.status.name == 'deleted':
         abort(404)
 
     form = DeleteListingForm()

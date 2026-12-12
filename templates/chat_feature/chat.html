@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+
+{% block title %}Nachrichten – HWR Share{% endblock %}
+
+{% block content %}
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/chat-feature.css') }}"
+>
+
+<div class="share-page">
+    <div class="share-wrap">
+        <nav class="share-links" aria-label="Bereichsnavigation">
+            <a href="{{ url_for('listings') }}">Zum Marktplatz</a>
+        </nav>
+
+        <h1>Nachrichten</h1>
+        <p>Tausche dich über Angebote und Übergaben aus.</p>
+
+        <div class="share-chat">
+            <aside
+                class="share-sidebar"
+                aria-label="Deine Unterhaltungen"
+            >
+                <h2>Deine Unterhaltungen</h2>
+
+                {% for item in conversations %}
+                    {% set partner = item.listing.user
+                        if current_user.user_id == item.interested_user_id
+                        else item.interested_user %}
+
+                    <a
+                        class="share-conversation {{ 'is-active'
+                            if active and active.conversation_id == item.conversation_id
+                            else '' }}"
+                        href="{{ url_for(
+                            'chat_feature.conversation',
+                            conversation_id=item.conversation_id
+                        ) }}"
+                        {% if active and active.conversation_id == item.conversation_id %}
+                            aria-current="page"
+                        {% endif %}
+                    >
+                        <strong>
+                            {{ partner.first_name }} {{ partner.last_name }}
+                        </strong>
+                        <span>{{ item.listing.title }}</span>
+                    </a>
+                {% else %}
+                    <p class="share-padding">
+                        Du hast noch keine Unterhaltungen.
+                        Öffne ein Angebot und wähle „Nachricht senden“.
+                    </p>
+                {% endfor %}
+            </aside>
+
+            <section class="share-main" aria-label="Chatverlauf">
+                {% if active %}
+                    {% set partner = active.listing.user
+                        if current_user.user_id == active.interested_user_id
+                        else active.interested_user %}
+
+                    <header class="share-padding">
+                        <h2>
+                            {{ partner.first_name }} {{ partner.last_name }}
+                        </h2>
+                    </header>
+
+                    <div class="share-offer">
+                        <strong>{{ active.listing.title }}</strong>
+
+                        {% if active.listing.status != "deleted" %}
+                            <a href="{{ url_for(
+                                'chat_feature.listing_detail',
+                                listing_id=active.listing_id
+                            ) }}">
+                                Zum Angebot
+                            </a>
+                        {% else %}
+                            <span>Angebot gelöscht</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="share-messages">
+                        {% for message in messages %}
+                            <div class="share-message {{ 'mine'
+                                if message.sender_id == current_user.user_id
+                                else '' }}">
+
+                                <div class="share-bubble">{{ message.content }}</div>
+
+                                <p class="share-meta">
+                                    {{ "Du"
+                                        if message.sender_id == current_user.user_id
+                                        else partner.first_name }}
+                                    ·
+                                    {{ message.sent_at.strftime("%d.%m.%Y %H:%M") }}
+                                    UTC
+                                </p>
+                            </div>
+                        {% else %}
+                            <p>
+                                Noch keine Nachrichten.
+                                Schreibe die erste Nachricht.
+                            </p>
+                        {% endfor %}
+                    </div>
+
+                    {% if active.listing.status != "deleted" %}
+                        <form
+                            class="share-composer"
+                            method="post"
+                            action="{{ url_for(
+                                'chat_feature.conversation',
+                                conversation_id=active.conversation_id
+                            ) }}"
+                        >
+                            {{ form.hidden_tag() }}
+                            {{ form.content.label }}
+
+                            <div class="share-compose-row">
+                                {{ form.content(
+                                    rows=2,
+                                    maxlength=2000,
+                                    placeholder="Nachricht schreiben …"
+                                ) }}
+
+                                {{ form.submit(class_="share-button") }}
+                            </div>
+
+                            {% for field, errors in form.errors.items() %}
+                                {% for error in errors %}
+                                    <p class="share-error" role="alert">
+                                        {{ error }}
+                                    </p>
+                                {% endfor %}
+                            {% endfor %}
+
+                            <p class="share-meta">
+                                Neue Antworten erscheinen nach dem
+                                Aktualisieren der Seite.
+                            </p>
+                        </form>
+                    {% else %}
+                        <p class="share-padding">
+                            Dieser Chat ist geschlossen.
+                            Der bisherige Verlauf bleibt erhalten.
+                        </p>
+                    {% endif %}
+                {% else %}
+                    <div class="share-padding">
+                        <h2>Dein Postfach ist noch leer</h2>
+                        <p>Deine Nachrichten werden hier angezeigt.</p>
+                    </div>
+                {% endif %}
+            </section>
+        </div>
+    </div>
+</div>
+{% endblock %}

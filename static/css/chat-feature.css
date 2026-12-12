@@ -1,0 +1,278 @@
+.share-page {
+    background: #f7f8fa;
+    color: #20232b;
+    min-height: 80vh;
+    padding: 36px 20px;
+}
+
+.share-wrap {
+    max-width: 1150px;
+    margin: auto;
+}
+
+.share-page a {
+    color: #b90030;
+}
+
+.share-links {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+/* Unterhaltungen links, Chatverlauf rechts */
+.share-chat {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 18px;
+    overflow: hidden;
+    margin-top: 28px;
+}
+
+.share-sidebar {
+    border-right: 1px solid #e5e7eb;
+}
+
+.share-sidebar h2,
+.share-main h2 {
+    font-size: 20px;
+    margin: 0;
+}
+
+.share-sidebar h2,
+.share-padding {
+    padding: 22px;
+}
+
+.share-conversation {
+    display: block;
+    padding: 22px;
+    border-top: 1px solid #e5e7eb;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.share-conversation strong {
+    display: block;
+    color: #20232b;
+}
+
+.share-conversation span {
+    display: block;
+    margin-top: 6px;
+}
+
+.share-conversation.is-active {
+    background: #fff1f2;
+    border-left: 4px solid #bd0030;
+    padding-left: 18px;
+}
+
+.share-main {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.share-offer {
+    padding: 18px 22px;
+    background: #f8f9fb;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    border-block: 1px solid #e5e7eb;
+}
+
+.share-offer strong {
+    overflow-wrap: anywhere;
+}
+
+.share-offer a {
+    flex-shrink: 0;
+}
+
+/* Nachrichten */
+.share-messages {
+    padding: 24px;
+    min-height: 340px;
+    max-height: 60vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.share-message {
+    max-width: 85%;
+    align-self: flex-start;
+}
+
+.share-message.mine {
+    align-self: flex-end;
+}
+
+.share-bubble {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    padding: 14px 18px;
+    border: 1px solid #e5e7eb;
+    background: #f5f6f8;
+    border-radius: 16px 16px 16px 4px;
+}
+
+.mine .share-bubble {
+    background: #ffeded;
+    color: #7d1730;
+    border-radius: 16px 16px 4px 16px;
+}
+
+.share-meta {
+    font-size: 12px;
+    color: #656b74;
+    margin: 7px 0;
+}
+
+.mine .share-meta {
+    text-align: right;
+}
+
+/* Eingabefeld und Senden-Button */
+.share-composer {
+    margin-top: auto;
+    padding: 22px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.share-composer label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.share-compose-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.share-compose-row textarea {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid #c9cdd3;
+    border-radius: 12px;
+    padding: 12px;
+    resize: vertical;
+    font: inherit;
+}
+
+.share-page .share-button {
+    display: inline-block;
+    background: #bd0030;
+    color: white;
+    border: 0;
+    border-radius: 10px;
+    padding: 12px 20px;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.share-page .share-button:hover {
+    background: #990027;
+}
+
+.share-page :focus-visible {
+    outline: 3px solid #bd0030;
+    outline-offset: 3px;
+}
+
+.share-error {
+    color: #a30022;
+}
+
+/* Angebotsdetails */
+.share-details {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.share-card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 24px;
+    min-width: 0;
+}
+
+.share-card h1 {
+    font-size: 28px;
+    overflow-wrap: anywhere;
+}
+
+.share-card h2 {
+    font-size: 22px;
+    margin-top: 24px;
+}
+
+.share-image {
+    width: 100%;
+    max-height: 480px;
+    object-fit: contain;
+    border-radius: 12px;
+    margin-bottom: 12px;
+}
+
+.share-placeholder {
+    background: #f5f6f8;
+    border-radius: 12px;
+    padding: 80px 20px;
+    text-align: center;
+    color: #656b74;
+}
+
+.share-description {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.share-card dt {
+    margin-top: 16px;
+}
+
+.share-card dd {
+    margin-bottom: 16px;
+}
+
+/* Darstellung auf kleinen Bildschirmen */
+@media (max-width: 760px) {
+    .share-chat,
+    .share-details {
+        grid-template-columns: 1fr;
+    }
+
+    .share-sidebar {
+        border-right: 0;
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+    .share-compose-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .share-message {
+        max-width: 95%;
+    }
+
+    .share-offer {
+        flex-direction: column;
+    }
+
+    .share-page {
+        padding: 24px 12px;
+    }
+}

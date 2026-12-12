@@ -117,9 +117,6 @@ def listings():
     listings = query.all()
 
     return render_template('listings.html', listings=listings)
-@app.route('/chat/')
-def chat():
-    return render_template('chat.html')
 
 @app.route('/listings/create/', methods=['GET', 'POST'])
 @login_required
@@ -228,3 +225,5 @@ def confirm_delete_listing(listing_id):
     form = DeleteListingForm()
 
     return render_template('confirm_delete_listing.html', listing=listing, form=form)
+from chat_feature import chat_feature
+app.register_blueprint(chat_feature)

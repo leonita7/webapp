@@ -106,9 +106,12 @@
 
                 <div class="card-body">
 
-                    <h5 class="card-title">
-                        {{ listing.title }}
-                    </h5>
+                   <h5 class="card-title">
+    <a href="{{ url_for('chat_feature.listing_detail', listing_id=listing.listing_id) }}"
+       class="text-danger">
+        {{ listing.title }}
+    </a>
+</h5>
 
                     <p class="card-text">
                         {{ listing.description }}

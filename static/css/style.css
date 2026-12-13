@@ -1,0 +1,401 @@
+
+/* =================================
+   HWR SHARE – STARTSEITE
+================================= */
+
+/* Allgemein */
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI",
+        Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #252525;
+}
+
+.home-navbar,
+.hero-section,
+.how-section,
+.join-section,
+.home-footer {
+    font-family: inherit;
+    color: #252525;
+}
+
+.home-navbar a,
+.home-footer a {
+    text-decoration: none;
+}
+
+
+/* Navigation */
+
+.home-navbar {
+    background: white;
+    padding: 18px 6%;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.home-nav-inner {
+    max-width: 1320px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.home-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #DC3445;
+}
+
+.logo-icon {
+    display: none;
+}
+
+.home-logo strong {
+    font-size: 20px;
+}
+
+.home-logo small {
+    display: none;
+}
+
+.home-nav-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.btn-login,
+.btn-register {
+    padding: 9px 20px;
+    border-radius: 6px;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.btn-login {
+    color: #DC3445;
+    border: 1px solid #DC3445;
+}
+
+.btn-login:hover {
+    background: #FFF1F2;
+}
+
+.btn-register {
+    background: #DC3445;
+    color: white;
+}
+
+.btn-register:hover,
+.btn-primary-custom:hover {
+    background: #C72D3D;
+    color: white;
+}
+
+
+/* Begrüßungsbereich */
+
+.hero-section {
+    background: white;
+    padding: 75px 6%;
+}
+
+.hero-container {
+    max-width: 1320px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    gap: 65px;
+}
+
+.hero-text {
+    flex: 1;
+    max-width: 570px;
+}
+
+.hero-text h1 {
+    font-size: clamp(38px, 4.5vw, 58px);
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin-bottom: 22px;
+}
+
+.hero-text p {
+    max-width: 510px;
+    color: #666;
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 28px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.btn-primary-custom,
+.btn-secondary-custom {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.btn-primary-custom {
+    background: #DC3445;
+    color: white;
+}
+
+.btn-secondary-custom {
+    background: white;
+    color: #DC3445;
+    border: 1px solid #DC3445;
+}
+
+.btn-secondary-custom:hover {
+    background: #FFF1F2;
+}
+
+.hero-image {
+    flex: 1;
+    max-width: 560px;
+    min-height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-main-image {
+    width: 100%;
+    height: 320px;
+    object-fit: contain;
+}
+
+
+/* Wie funktioniert's? */
+
+.how-section {
+    padding: 70px 6%;
+    background: #F8F9FA;
+}
+
+.section-container {
+    max-width: 1320px;
+    margin: auto;
+}
+
+.how-section h2 {
+    margin-bottom: 40px;
+    text-align: center;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.how-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.how-card {
+    padding: 28px;
+    background: white;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.how-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.how-icon {
+    width: 45px;
+    height: 45px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #FFF1F2;
+    color: #DC3445;
+    border-radius: 8px;
+    font-size: 24px;
+}
+
+.how-card h3 {
+    margin-bottom: 12px;
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.how-card p {
+    margin: 0;
+    color: #666;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+
+/* Registrierung */
+
+.join-section {
+    padding: 60px 6%;
+    background: white;
+    text-align: center;
+}
+
+.join-container {
+    max-width: 900px;
+    margin: auto;
+}
+
+.join-container h2 {
+    margin-bottom: 25px;
+    font-size: 30px;
+    line-height: 1.4;
+    font-weight: 700;
+}
+
+
+/* Footer */
+
+.home-footer {
+    padding: 22px 6%;
+    background: white;
+    border-top: 1px solid #dee2e6;
+}
+
+.footer-inner {
+    max-width: 1320px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.footer-logo-icon {
+    display: none;
+}
+
+.footer-links {
+    display: flex;
+    gap: 22px;
+}
+
+.footer-links a {
+    color: #666;
+    font-size: 13px;
+}
+
+.footer-links a:hover {
+    color: #DC3445;
+}
+
+
+/* Tablet */
+
+@media (max-width: 900px) {
+    .hero-container {
+        gap: 30px;
+    }
+
+    .hero-text h1 {
+        font-size: 42px;
+    }
+
+    .hero-main-image {
+        height: 260px;
+    }
+
+    .how-cards {
+        gap: 15px;
+    }
+
+    .how-card {
+        padding: 22px;
+    }
+}
+
+
+/* Smartphone */
+
+@media (max-width: 650px) {
+    .home-navbar {
+        padding: 15px 5%;
+    }
+
+    .home-logo strong {
+        font-size: 17px;
+    }
+
+    .home-nav-buttons {
+        gap: 7px;
+    }
+
+    .btn-login,
+    .btn-register {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+
+    .hero-section {
+        padding: 50px 6%;
+    }
+
+    .hero-container {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 25px;
+    }
+
+    .hero-text h1 {
+        font-size: 36px;
+    }
+
+    .hero-text p {
+        font-size: 15px;
+    }
+
+    .hero-main-image {
+        height: 220px;
+    }
+
+    .how-section {
+        padding: 50px 6%;
+    }
+
+    .how-section h2 {
+        font-size: 27px;
+    }
+
+    .how-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .join-section {
+        padding: 45px 6%;
+    }
+
+    .join-container h2 {
+        font-size: 24px;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+}

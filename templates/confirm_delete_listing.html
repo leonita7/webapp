@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Angebot löschen{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <h1>Angebot löschen</h1>
+
+    <p>Möchtest du dieses Angebot wirklich löschen?</p>
+
+    <p><strong>{{ listing.title }}</strong></p>
+
+    <p>Das Angebot wird anschließend nicht mehr auf dem Marktplatz angezeigt.</p>
+
+    <form method="POST" action="{{ url_for('delete_listing', listing_id=listing.listing_id) }}">
+        {{ form.hidden_tag() }}
+
+        <a href="{{ url_for('edit_listing', listing_id=listing.listing_id) }}" class="btn btn-secondary">
+            Abbrechen
+        </a>
+
+        {{ form.submit(class="btn btn-danger") }}
+    </form>
+</div>
+
+{% endblock %}

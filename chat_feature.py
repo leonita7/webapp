@@ -10,7 +10,7 @@ from wtforms.validators import InputRequired, Length
 from db import db, Listing, Conversation, Message
 
 
-# Ein Blueprint bündelt die Seiten für deinen Aufgabenbereich.
+
 chat_feature = Blueprint("chat_feature", __name__)
 
 
@@ -93,7 +93,7 @@ def render_detail(listing, form):
 def listing_detail(listing_id):
     listing = db.get_or_404(Listing, listing_id)
 
-    if listing.status == "deleted":
+    if listing.status.name == "deleted":
         abort(404)
 
     return render_detail(listing, StartChatForm())
@@ -104,14 +104,14 @@ def listing_detail(listing_id):
 def start_conversation(listing_id):
     listing = db.get_or_404(Listing, listing_id)
 
-    if listing.status == "deleted":
+    if listing.status.name == "deleted":
         abort(404)
 
     # Niemand soll eine Unterhaltung mit sich selbst starten.
     if listing.user_id == current_user.user_id:
         abort(403)
 
-    if listing.status != "available":
+    if listing.status.name != "available":
         abort(
             409,
             description="Zu diesem Angebot kann kein neuer Chat gestartet werden.",
@@ -204,7 +204,7 @@ def conversation(conversation_id):
     if form.validate_on_submit():
         # Gelöschte Angebote behalten ihren Verlauf.
         # Neue Nachrichten sind dort nicht mehr erlaubt.
-        if active.listing.status == "deleted":
+        if active.listing.status.name == "deleted":
             abort(
                 409,
                 description="Dieses Angebot wurde gelöscht. Der Chat ist geschlossen.",

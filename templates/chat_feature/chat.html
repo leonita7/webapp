@@ -69,7 +69,7 @@
                     <div class="share-offer">
                         <strong>{{ active.listing.title }}</strong>
 
-                        {% if active.listing.status != "deleted" %}
+                        {% if active.listing.status.name != "deleted" %}
                             <a href="{{ url_for(
                                 'chat_feature.listing_detail',
                                 listing_id=active.listing_id
@@ -106,7 +106,7 @@
                         {% endfor %}
                     </div>
 
-                    {% if active.listing.status != "deleted" %}
+                    {% if active.listing.status.name != "deleted" %}
                         <form
                             class="share-composer"
                             method="post"

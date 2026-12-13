@@ -82,7 +82,7 @@ def index():
 def profile():
     listings = Listing.query.filter(
         Listing.user_id == current_user.user_id,
-        Listing.status != 'deleted'
+                Listing.status.has(ListingStatus.name != 'deleted')
     ).all()
 
     return render_template('profile.html', listings=listings)

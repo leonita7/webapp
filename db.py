@@ -30,13 +30,11 @@ class Category(db.Model):
 
     listings = db.relationship('Listing', back_populates='category')
 
-
 class ListingStatus(db.Model):
     status_id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String, unique=True, nullable=False)
 
     listings = db.relationship('Listing', back_populates='status')
-
 
 class Listing(db.Model):
     listing_id = db.Column(db.Integer, primary_key=True)

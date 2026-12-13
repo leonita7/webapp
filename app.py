@@ -80,13 +80,12 @@ def index():
 @app.route('/profile')
 @login_required
 def profile():
-    listings = Listing.query.filter(
+    listings = Listing.query.join(ListingStatus).filter(
         Listing.user_id == current_user.user_id,
-        Listing.status != 'deleted'
+        ListingStatus.name != 'deleted'
     ).all()
 
     return render_template('profile.html', listings=listings)
-
 
 @app.route('/listings/')
 def listings():
@@ -95,7 +94,7 @@ def listings():
     art = request.args.get('art', '')
 
     query = Listing.query.join(ListingStatus).filter(
-        ListingStatus.name.in_(['available', 'reserved'])
+    ListingStatus.name.in_(['available', 'reserved'])
     )
 
     if suche:

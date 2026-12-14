@@ -46,9 +46,7 @@
                 <a class="nav-link {% if request.endpoint == 'profile' %}text-danger fw-bold{% endif %}" href="{{ url_for('profile') }}">
                     Mein Profil
                 </a>
-<a class="nav-link" href="{{ url_for('logout') }}">
-    Abmelden
-</a>
+
             {% else %}
 
                <a class="nav-link {% if request.endpoint == 'index' %}text-danger fw-bold{% endif %}" href="{{ url_for('index') }}">

@@ -12,35 +12,77 @@ Da jeder Studierende sowohl Anbieter als auch Interessent sein kann, benötigen 
 
 ## Entity-Relationship Diagram
 
-[Visualize your app's data model using an Entity-Relationship Diagram (ERD). Include the main entities, their relevant attributes, primary and foreign keys, and relationship cardinalities (e.g., one-to-many or many-to-many).
-
-You can use [Mermaid](https://mermaid.js.org/syntax/entityRelationshipDiagram.html) to create the diagram directly in Markdown, as illustrated by the following example. Replace this example with your own data model.]
-
 ```mermaid
 erDiagram
     direction TB
 
     User ||--o{ Listing : publishes
-    User ||--o{ Request : submits
-    Listing ||--o{ Request : receives
+    Category ||--o{ Listing : classifies
+    ListingStatus ||--o{ Listing : defines
+    User ||--o{ Favorite : saves
+    Listing ||--o{ Favorite : saved_in
+    Listing ||--o{ ListingImage : has
+    Listing ||--o{ Conversation : receives
+    User ||--o{ Conversation : initiates
+    Conversation ||--o{ Message : contains
+    User ||--o{ Message : sends
 
     User {
-        int id PK
+        int user_id PK
+        string first_name
+        string last_name
         string email UK
+        string password_hash
+    }
+
+    Category {
+        int category_id PK
+        string name
+    }
+
+    ListingStatus {
+        int status_id PK
+        string name UK
     }
 
     Listing {
-        int id PK
-        int publisher_id FK
+        int listing_id PK
+        int user_id FK
+        int category_id FK
         string title
-        string description
+        text description
+        string listing_type
+        string desired_item
+        int status_id FK
+        string condition
+        string campus
     }
 
-    Request {
-        int id PK
+    Favorite {
+        int user_id PK, FK
+        int listing_id PK, FK
+    }
+
+    ListingImage {
+        int image_id PK
         int listing_id FK
-        int requester_id FK
-        string status
+        string image_url
+    }
+
+    Conversation {
+        int conversation_id PK
+        int listing_id FK
+        int interested_user_id FK
+        string request_status
+    }
+
+    Message {
+        int message_id PK
+        int conversation_id FK
+        int sender_id FK
+        text content
+        datetime sent_at
+        datetime read_at
     }
 
 ```

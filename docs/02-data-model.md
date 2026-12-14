@@ -4,7 +4,11 @@
 
 ## Overview
 
-[Briefly describe what data your app stores and how the data model supports the platform's core functionality. In particular, explain how the two user groups and their interactions are represented.]
+In unserer Datenbank speichern wir alle wichtigen Informationen zu den Benutzern, Angeboten, Angebotsstauts, Kategorien, Bildpfaden, Merklisten, Konversationen und Nachrichten.
+
+Bei HWR Share gibt es zwei Benutzergruppen: Studierende, die ihre nicht mehr benötigten Studienmaterialien verschenken oder tauschen möchten, und Studierende, die nach passenden Materialien suchen.
+
+Da jeder Studierende sowohl Anbieter als auch Interessent sein kann, benötigen wir dafür keine getrennten Benutzertabellen. Beide werden in der User-Tabelle gespeichert. Über die Angebote, Merklisten, Konversationen und Nachrichten werden die Benutzer miteinander verbunden.
 
 ## Entity-Relationship Diagram
 

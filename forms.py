@@ -41,6 +41,9 @@ class EditListingForm(CreateListingForm):
 class DeleteListingForm(FlaskForm):
     submit = SubmitField('Angebot löschen')
 
+class ChangeListingStatusForm(FlaskForm):
+    submit = SubmitField('Status ändern')
+
 class EditProfileForm(FlaskForm):
     first_name = StringField(
         'Vorname',

@@ -23,7 +23,7 @@ def unauthorized():
     return redirect(url_for('login'))
 
 from db import db, User, Listing, Category, ListingImage, ListingStatus
-from forms import CreateListingForm, DeleteListingForm, EditProfileForm, ChangePasswordForm
+from forms import CreateListingForm, DeleteListingForm, EditProfileForm, ChangePasswordForm,  ChangeListingStatusForm
 from favorite_forms import FavoriteForm
 
 
@@ -375,6 +375,39 @@ def delete_listing(listing_id):
         db.session.commit()
 
     return redirect(url_for('listings'))
+
+@app.route('/listings/<int:listing_id>/status/<string:status_name>/', methods=['POST'])
+@login_required
+def change_listing_status(listing_id, status_name):
+    listing = db.get_or_404(Listing, listing_id)
+
+    if listing.user_id != current_user.user_id:
+        abort(403)
+
+    if listing.status.name == 'deleted':
+        abort(404)
+
+    form = ChangeListingStatusForm()
+
+    if not form.validate_on_submit():
+        abort(400)
+
+    allowed_transitions = {
+        'available': ['reserved', 'completed'],
+        'reserved': ['available', 'completed']
+    }
+
+    if status_name not in allowed_transitions.get(listing.status.name, []):
+        abort(409)
+
+    new_status = db.session.execute(
+        db.select(ListingStatus).filter_by(name=status_name)
+    ).scalar_one()
+
+    listing.status_id = new_status.status_id
+    db.session.commit()
+
+    return redirect(url_for('profile'))
 
 @app.route('/favorites/<int:listing_id>/remove/', methods=['POST'])
 @login_required

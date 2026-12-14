@@ -69,6 +69,13 @@
                         {{ listing.category.name }}
                     </p>
                     <h5>{{ listing.title }}</h5>
+
+                    {% if listing.status.name == 'reserved' %}
+                        <span class="badge bg-warning text-dark mb-2">
+                            Reserviert
+                        </span>
+                    {% endif %}
+
                     {% if listing.campus %}
                         <p class="text-muted small mb-1">
                             {% if listing.campus == 'schoeneberg' %}

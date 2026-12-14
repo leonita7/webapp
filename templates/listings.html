@@ -137,10 +137,10 @@
                             Tauschen
                         {% endif %}
                     </span>
-                        {% if current_user.is_authenticated %}
+                        {% if current_user.is_authenticated and listing.user_id != current_user.user_id%}
                             {% if listing in current_user.favorites %}
                                 <p class="text-danger mt-3">Bereits gemerkt</p>
-                            {% else %}    
+                            {% elif listing.status.name == 'available' %}
                                 <form method="POST"
                                       action="{{ url_for('add_favorite', listing_id=listing.listing_id) }}"
                                        class="mt-3">

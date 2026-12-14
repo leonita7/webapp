@@ -135,7 +135,8 @@ def listings():
 def favorites():
     listings = [
         listing for listing in current_user.favorites
-        if listing.status.name == 'available'
+        if listing.status.name in ['available','reserved']
+        and listing.user_id != current_user.user_id
     ]
 
     form = FavoriteForm()
@@ -152,6 +153,9 @@ def add_favorite(listing_id):
         abort(400)
 
     listing = db.get_or_404(Listing, listing_id)
+
+    if listing.user_id == current_user.user_id:
+        abort(403)
 
     if listing.status.name != 'available':
         abort(404)

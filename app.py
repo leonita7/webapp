@@ -16,7 +16,7 @@ login_manager = LoginManager(app)
 login_manager.login_view = "login"
 
 from db import db, User, Listing, Category, ListingImage, ListingStatus
-from forms import CreateListingForm, DeleteListingForm, EditProfileForm
+from forms import CreateListingForm, DeleteListingForm, EditProfileForm, ChangePasswordForm
 
 
 @login_manager.user_loader
@@ -120,6 +120,27 @@ def edit_profile():
         form.last_name.data = current_user.last_name
 
     return render_template('edit_profile.html', form=form)
+@app.route('/profile/password', methods=['GET', 'POST'])
+@login_required
+def change_password():
+    form = ChangePasswordForm()
+
+    if form.validate_on_submit():
+        if not check_password_hash(
+            current_user.password_hash,
+            form.current_password.data
+        ):
+            form.current_password.errors.append(
+                'Das aktuelle Passwort ist falsch.'
+            )
+        else:
+            current_user.password_hash = generate_password_hash(
+                form.new_password.data
+            )
+            db.session.commit()
+            return redirect(url_for('profile'))
+
+    return render_template('change_password.html', form=form)
 @app.route('/listings/')
 def listings():
 

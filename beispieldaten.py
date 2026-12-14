@@ -56,11 +56,158 @@ def create_categories():
 
 # Nita: Beispielangebote
 def create_listings():
-    pass
+    listings = [
+        {
+            "email": "lena.mueller@stud.hwr-berlin.de",
+            "category": "Bücher",
+            "title": "Mathematik-Lehrbuch",
+            "description": "Lehrbuch in gutem Zustand.",
+            "listing_type": "exchange",
+            "desired_item": "Statistik-Lehrbuch",
+            "condition": "good",
+            "campus": "schoeneberg",
+            "status": "available",
+            "image": "images/mathematikbuch.png"
+        },
+        {
+            "email": "tom.becker@stud.hwr-berlin.de",
+            "category": "Bücher",
+            "title": "BWL-Bücherpaket",
+            "description": "Mehrere gut erhaltene Bücher für das BWL-Studium.",
+            "listing_type": "giveaway",
+            "desired_item": None,
+            "condition": "very_good",
+            "campus": "lichtenberg",
+            "status": "available",
+            "image": "images/buecherpaket.png"
+        },
+        {
+            "email": "aylin.yilmaz@stud.hwr-berlin.de",
+            "category": "Taschenrechner",
+            "title": "CASIO FX-87 DE Taschenrechner",
+            "description": "Gut erhaltener Taschenrechner für das Studium.",
+            "listing_type": "exchange",
+            "desired_item": "Mathematik-Lehrbuch",
+            "condition": "good",
+            "campus": "lichtenberg",
+            "status": "reserved",
+            "image": "images/taschenrechner.png"
+        },
+        {
+            "email": "lena.mueller@stud.hwr-berlin.de",
+            "category": "Bücher",
+            "title": "Rechtsbuch",
+            "description": "Nur einmal benutzt.",
+            "listing_type": "giveaway",
+            "desired_item": None,
+            "condition": "like_new",
+            "campus": "schoeneberg",
+            "status": "available",
+            "image": None
+        },
+        {
+            "email": "tom.becker@stud.hwr-berlin.de",
+            "category": "Bücher",
+            "title": "Statistik-Lehrbuch",
+            "description": "Lehrbuch mit Übungen zur Statistik.",
+            "listing_type": "giveaway",
+            "desired_item": None,
+            "condition": "acceptable",
+            "campus": "schoeneberg",
+            "status": "completed",
+            "image": None
+        }
+    ]
+
+    for data in listings:
+        user = db.session.execute(
+            db.select(User).filter_by(email=data["email"])
+        ).scalar_one()
+
+        category = db.session.execute(
+            db.select(Category).filter_by(name=data["category"])
+        ).scalar_one()
+
+        status = db.session.execute(
+            db.select(ListingStatus).filter_by(name=data["status"])
+        ).scalar_one()
+
+        existing_listing = db.session.execute(
+            db.select(Listing).filter_by(
+                user_id=user.user_id,
+                title=data["title"]
+            )
+        ).scalar_one_or_none()
+
+        if existing_listing is None:
+            listing = Listing(
+                user_id=user.user_id,
+                category_id=category.category_id,
+                title=data["title"],
+                description=data["description"],
+                listing_type=data["listing_type"],
+                desired_item=data["desired_item"],
+                condition=data["condition"],
+                campus=data["campus"],
+                status_id=status.status_id
+            )
+
+            db.session.add(listing)
+
+            if data["image"] is not None:
+                listing.images.append(
+                    ListingImage(image_url=data["image"])
+                )
+
+    db.session.commit()
 
 # Nita: Merkliste
 def create_favorites():
-    pass
+    favorites = [
+        (
+            "lena.mueller@stud.hwr-berlin.de",
+            "tom.becker@stud.hwr-berlin.de",
+            "BWL-Bücherpaket"
+        ),
+        (
+            "lena.mueller@stud.hwr-berlin.de",
+            "aylin.yilmaz@stud.hwr-berlin.de",
+            "CASIO FX-87 DE Taschenrechner"
+        ),
+        (
+            "tom.becker@stud.hwr-berlin.de",
+            "lena.mueller@stud.hwr-berlin.de",
+            "Mathematik-Lehrbuch"
+        ),
+        (
+            "aylin.yilmaz@stud.hwr-berlin.de",
+            "lena.mueller@stud.hwr-berlin.de",
+            "Rechtsbuch"
+        )
+    ]
+
+    for user_email, owner_email, title in favorites:
+        user = db.session.execute(
+            db.select(User).filter_by(email=user_email)
+        ).scalar_one()
+
+        owner = db.session.execute(
+            db.select(User).filter_by(email=owner_email)
+        ).scalar_one()
+
+        listing = db.session.execute(
+            db.select(Listing).filter_by(
+                user_id=owner.user_id,
+                title=title
+            )
+        ).scalar_one()
+
+        if listing.user_id != user.user_id:
+            if listing.status.name in ['available', 'reserved']:
+                if listing not in user.favorites:
+                    user.favorites.append(listing)
+
+    db.session.commit()
 
 # Beyza: Beispielkonversationen
 def create_conversations():

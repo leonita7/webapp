@@ -89,9 +89,13 @@ erDiagram
 
 ## Entities and Relationships
 
-[Briefly explain the purpose of the main entities and how they relate to each other. Focus on aspects that aren't immediately obvious from the diagram. In particular, explain how your data model represents the two user groups, the offered products or services, and the interactions between supply and demand.
+Bei HWR Share kann jeder Studierende sowohl Anbieter als auch Interessent sein. Ein Studierender kann zum Beispiel ein Lehrbuch verschenken und gleichzeitig nach einem Taschenrechner suchen. Deshalb werden beide Benutzergruppen in derselben Tabelle gespeichert.
 
-Do not simply repeat attribute definitions or relationship cardinalities already visible in the ERD.
+In der Listing-Tabelle werden die Angebote der Studierenden gespeichert. Dabei können sie selbst entscheiden, ob sie ihre Materialien verschenken oder gegen etwas anderes tauschen möchten. Die Kategorien helfen dabei, die Angebote übersichtlich zu gestalten und passende Materialien schneller zu finden. Der Status eines Angebots wird in einer eigenen Tabelle gespeichert. Wird ein Angebot gelöscht, bleibt es in der Datenbank erhalten, wird aber nicht mehr auf der Angebotsübersicht angezeigt. Für die Angebotsbilder werden lediglich die Bildpfade in der Datenbank gespeichert.
+
+Wenn Studierende ein interessantes Angebot entdecken, können sie es auf ihrer Merkliste speichern, um es später leichter wiederzufinden. Über die Favorite-Tabelle wird gespeichert, welcher Benutzer sich welches Angebot gemerkt hat.
+
+Damit Anbieter und Interessenten miteinander in Kontakt treten können, gibt es Konversationen und Nachrichten. Jede Konversation gehört zu einem bestimmten Angebot. Über das Angebot lässt sich der Anbieter ermitteln, während der Interessent direkt mit der Konversation verbunden ist. So können beide beispielsweise offene Fragen klären oder besprechen, wann und wo die Übergabe stattfinden soll.
 
 ## Related Design Decisions
 

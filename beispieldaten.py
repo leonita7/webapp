@@ -30,13 +30,13 @@ def create_users():
             db.select(User).filter_by(email=user_data["email"])
         ).scalar_one_or_none()
 
-        if existing_user is None:
-            db.session.add(User(
-                first_name=user_data["first_name"],
-                last_name=user_data["last_name"],
-                email=user_data["email"],
-                password_hash=generate_password_hash(user_data["password"])
-            ))
+            if existing_user is None:
+                db.session.add(User(
+                    first_name=user_data["first_name"],
+                    last_name=user_data["last_name"],
+                    email=user_data["email"],
+                    password_hash=generate_password_hash(user_data["password"])
+                ))
 
         db.session.commit()
 

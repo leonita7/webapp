@@ -1,4 +1,3 @@
-
 {% extends "base.html" %}
 
 {% block content %}
@@ -51,27 +50,24 @@
         <!-- Sortierung -->
         <div class="mb-4">
 
-            <select
-                name="sortierung"
-                class="form-select"
-                onchange="this.form.submit()"
-            >
+             <a href="{{ url_for('listings',
+              suche=request.args.get('suche', ''),
+              art=request.args.get('art', ''),
+              sortierung='neueste') }}"
+              class="btn {% if request.args.get('sortierung', 'neueste') == 'neueste' %}btn-danger{% else %}btn-outline-danger{% endif %}">
+              Neueste zuerst
+             </a>
 
-                <option value="neueste"
-                    {% if request.args.get('sortierung', 'neueste') == 'neueste' %}selected{% endif %}>
-                    Neueste zuerst
-                </option>
-
-                <option value="aelteste"
-                    {% if request.args.get('sortierung') == 'aelteste' %}selected{% endif %}>
-                    Älteste zuerst
-                </option>
-
-            </select>
+             <a href="{{ url_for('listings',
+             suche=request.args.get('suche', ''),
+             art=request.args.get('art', ''),
+             sortierung='aelteste') }}"
+             class="btn {% if request.args.get('sortierung') == 'aelteste' %}btn-danger{% else %}btn-outline-danger{% endif %}">
+              Älteste zuerst
+             </a>
 
         </div>
-
-    </form>
+     </form>
 
     <!-- Angebotsübersicht -->
     <h2>Aktuelle Angebote</h2>

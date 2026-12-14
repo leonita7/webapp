@@ -70,10 +70,11 @@ Verantwortlich für die Abstimmung gemeinsamer Produktregeln sowie die Qualität
 Zu den Aufgabenbereichen gehören:
 
 - Abstimmung und Dokumentation gemeinsamer Produktregeln
-- Koordination und Pflege der Projektdokumentation
-- Überprüfung der Designentscheidungen
-- Abstimmung der individuellen Beitragsnachweise
-- Kontrolle der README und der Vollständigkeit des Repositorys
+- Überprüfung der einheitlichen Umsetzungen dieser Regeln
+- Kontrolle der Vollständigkeit und Verständlichkeit der Projektdokumentation 
+- Überprüfung der Designentscheidungen und indivudellen Beitragsnachweise 
+- Kontrolle der README und der Installations- und Startanleitung
+- Koordination eines vollständigen Abgabestands im Repository 
 
 
 

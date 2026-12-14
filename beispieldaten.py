@@ -8,7 +8,17 @@ def create_users():
 
 # Alina: Kategorien
 def create_categories():
-    pass
+    categories = ['Taschenrechner', 'Bücher']
+
+    for name in categories:
+        category = db.session.execute(
+            db.select(Category).filter_by(name=name)
+        ).scalar_one_or_none()
+
+        if category is None:
+            db.session.add(Category(name=name))
+
+    db.session.commit()
 
 # Nita: Beispielangebote
 def create_listings():

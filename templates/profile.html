@@ -11,7 +11,34 @@
                 Verwalte deine Studiendaten und deine eigenen Angebote auf HWR Share.
             </p>
         </div>
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <p class="text-secondary mb-2">Aktive Angebote</p>
+                <p class="h2 mb-0">{{ active_count }}</p>
+            </div>
+        </div>
+    </div>
 
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <p class="text-secondary mb-2">Erfolgreiche Übergaben</p>
+                <p class="h2 mb-0">{{ completed_count }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <p class="text-secondary mb-2">Gespeicherte Artikel</p>
+                <p class="h2 mb-0">{{ saved_count }}</p>
+            </div>
+        </div>
+    </div>
+</div>
         <div class="row g-4">
             <div class="col-lg-4">
                 <section class="card border-0 shadow-sm rounded-4">
@@ -27,6 +54,14 @@
                             <span class="text-secondary">E-Mail-Adresse</span><br>
                             {{ current_user.email }}
                         </p>
+                        <div class="d-grid gap-2 mt-3">
+                        <a href="{{ url_for('edit_profile') }}" class="btn btn-outline-danger">
+                        Profil bearbeiten
+                        </a>
+                        <a href="{{ url_for('logout') }}" class="btn btn-outline-secondary">
+                        Abmelden
+                        </a>
+                        </div>
                     </div>
                 </section>
             </div>
@@ -41,14 +76,14 @@
                                 <article class="card rounded-3 mb-3">
                                     <div class="card-body">
                                         <span class="badge bg-danger-subtle text-danger mb-2">
-                                            {{ listing.listing_type }}
+                                            {{ {'giveaway': 'Verschenken', 'exchange': 'Tauschen', 'verschenken': 'Verschenken', 'tauschen': 'Tauschen'}.get(listing.listing_type, listing.listing_type) }}
                                         </span>
                                         <h3 class="h6 fw-bold">{{ listing.title }}</h3>
                                         <p class="text-secondary mb-2">
                                             {{ listing.description }}
                                                         </p>
                 <small class="text-secondary">
-                    Status: {{ listing.status.name }}
+                    Status:{{ {'available': 'Verfügbar', 'reserved': 'Reserviert', 'completed': 'Erfolgreich übergeben', 'deleted': 'Gelöscht'}.get(listing.status.name, listing.status.name) }}
                 </small>
                 <div class="dropdown mt-2">
                     <button class="btn btn-outline-secondary btn-sm"

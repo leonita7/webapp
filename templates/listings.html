@@ -133,6 +133,14 @@
                             Tauschen
                         {% endif %}
                     </span>
+
+                    {% if listing.status.name == 'reserved' %}
+                        <p class="mt-2">
+                           <span class="badge bg-warning text-dark">
+                             Reserviert
+                           </span>
+                        </p>
+                    {% endif %}
                         {% if current_user.is_authenticated and listing.user_id != current_user.user_id%}
                             {% if listing in current_user.favorites %}
                                 <p class="text-danger mt-3">Bereits gemerkt</p>

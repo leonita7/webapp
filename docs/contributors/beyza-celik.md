@@ -75,7 +75,5 @@ Zu den Aufgabenbereichen gehören:
 - Abstimmung der individuellen Beitragsnachweise
 - Kontrolle der README und der Vollständigkeit des Repositorys
 
-## Dokumentation des Projektfortschritts
 
-Die konkreten Umsetzungsschritte, Git-Commits, Testergebnisse und weiteren Arbeitsnachweise werden im Laufe des Projekts ergänzt.
 

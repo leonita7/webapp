@@ -85,7 +85,25 @@ def profile():
         ListingStatus.name != 'deleted'
     ).all()
 
-    return render_template('profile.html', listings=listings)
+    active_count = Listing.query.join(ListingStatus).filter(
+        Listing.user_id == current_user.user_id,
+        ListingStatus.name.in_(['available', 'reserved'])
+    ).count()
+
+    completed_count = Listing.query.join(ListingStatus).filter(
+        Listing.user_id == current_user.user_id,
+        ListingStatus.name == 'completed'
+    ).count()
+
+    saved_count = len(current_user.favorites)
+
+    return render_template(
+        'profile.html',
+        listings=listings,
+        active_count=active_count,
+        completed_count=completed_count,
+        saved_count=saved_count
+    )
 
 @app.route('/listings/')
 def listings():

@@ -1,0 +1,399 @@
+{% extends "base.html" %}
+
+{% block title %}Nachrichten – HWR Share{% endblock %}
+
+{% block content %}
+<style>
+    .chat-page {
+        --chat-red: #bd0030;
+        --chat-border: #e5e7eb;
+        background: #f7f8fa;
+        color: #20232b;
+        min-height: 100vh;
+        padding: 40px 20px;
+    }
+
+    .chat-wrapper {
+        max-width: 1150px;
+        margin: 0 auto;
+    }
+
+    .chat-subtitle {
+        color: #656b74;
+        margin-bottom: 12px;
+    }
+
+    .demo-note {
+        display: inline-block;
+        padding: 8px 12px;
+        background: #fff0f0;
+        border-radius: 8px;
+        color: #8d1732;
+        font-size: 14px;
+        margin-bottom: 28px;
+    }
+
+    .chat-layout {
+        display: grid;
+        grid-template-columns: 320px minmax(0, 1fr);
+        background: white;
+        border: 1px solid var(--chat-border);
+        border-radius: 18px;
+        overflow: hidden;
+    }
+
+    .conversation-list {
+        border-right: 1px solid var(--chat-border);
+    }
+
+    .conversation-heading {
+        font-size: 17px;
+        padding: 22px;
+        margin: 0;
+        border-bottom: 1px solid var(--chat-border);
+    }
+
+    .conversation-preview {
+        padding: 22px;
+        border-bottom: 1px solid var(--chat-border);
+    }
+
+    .conversation-preview.selected {
+        background: #fff5f5;
+        border-left: 4px solid var(--chat-red);
+        padding-left: 18px;
+    }
+
+    .conversation-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .chat-avatar {
+        width: 44px;
+        height: 44px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #ffeded;
+        color: #93112d;
+        font-weight: bold;
+    }
+
+    .conversation-name {
+        font-weight: 600;
+    }
+
+    .conversation-time {
+        margin-left: auto;
+        font-size: 12px;
+        color: #656b74;
+    }
+
+    .conversation-listing {
+        color: var(--chat-red);
+        font-size: 13px;
+        margin: 12px 0 6px;
+    }
+
+    .conversation-snippet {
+        color: #656b74;
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .chat-main {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+    }
+
+    .chat-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 22px;
+        border-bottom: 1px solid var(--chat-border);
+    }
+
+    .chat-header h2 {
+        font-size: 19px;
+        margin: 0;
+    }
+
+    .chat-header p {
+        font-size: 13px;
+        color: #656b74;
+        margin: 4px 0 0;
+    }
+
+    .chat-offer {
+        background: #f8f9fb;
+        padding: 16px 22px;
+        border-bottom: 1px solid var(--chat-border);
+    }
+
+    .chat-offer p {
+        margin: 4px 0 0;
+        color: #656b74;
+        font-size: 13px;
+    }
+
+    .chat-messages {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+        padding: 28px 22px;
+        min-height: 350px;
+    }
+
+    .chat-day {
+        text-align: center;
+        color: #656b74;
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .chat-message {
+        max-width: 85%;
+        align-self: flex-start;
+    }
+
+    .chat-message.mine {
+        align-self: flex-end;
+    }
+
+    .message-bubble {
+        background: #f5f6f8;
+        border: 1px solid var(--chat-border);
+        border-radius: 16px 16px 16px 4px;
+        padding: 14px 18px;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+    }
+
+    .chat-message.mine .message-bubble {
+        background: #ffeded;
+        color: #7d1730;
+        border-radius: 16px 16px 4px 16px;
+    }
+
+    .message-bubble p {
+        margin: 0;
+    }
+
+    .message-meta {
+        font-size: 12px;
+        color: #656b74;
+        margin: 6px 0 0;
+    }
+
+    .chat-message.mine .message-meta {
+        text-align: right;
+    }
+
+    .chat-composer {
+        margin-top: auto;
+        padding: 20px 22px;
+        border-top: 1px solid var(--chat-border);
+    }
+
+    .chat-composer label {
+        display: block;
+        font-size: 14px;
+        margin-bottom: 8px;
+    }
+
+    .composer-row {
+        display: flex;
+        gap: 12px;
+        align-items: stretch;
+    }
+
+    .composer-row textarea {
+        flex: 1;
+        min-width: 0;
+        border: 1px solid #c9cdd3;
+        border-radius: 12px;
+        padding: 12px;
+        resize: vertical;
+        font: inherit;
+    }
+
+    .composer-row textarea:focus {
+        outline: 2px solid var(--chat-red);
+        outline-offset: 2px;
+    }
+
+    .composer-row button {
+        border: none;
+        border-radius: 12px;
+        padding: 12px 24px;
+        background: var(--chat-red);
+        color: white;
+        font-weight: 600;
+    }
+
+    .composer-row button:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+    }
+
+    .composer-note {
+        color: #656b74;
+        font-size: 12px;
+        margin: 10px 0 0;
+    }
+
+    @media (max-width: 760px) {
+        .chat-page {
+            padding: 24px 12px;
+        }
+
+        .chat-layout {
+            grid-template-columns: 1fr;
+        }
+
+        .conversation-list {
+            border-right: none;
+            border-bottom: 1px solid var(--chat-border);
+        }
+
+        .chat-message {
+            max-width: 95%;
+        }
+
+        .composer-row {
+            flex-direction: column;
+        }
+    }
+</style>
+
+<main class="chat-page">
+    <div class="chat-wrapper">
+        <h1>Nachrichten</h1>
+        <p class="chat-subtitle">
+            Tausche dich über Angebote und Übergaben aus.
+        </p>
+
+        <p class="demo-note">
+            Design-Vorschau · Alle Namen, Angebote und Nachrichten
+            sind Beispieldaten.
+        </p>
+
+        <div class="chat-layout">
+            <aside class="conversation-list"
+                   aria-label="Beispiel-Unterhaltungen">
+                <h2 class="conversation-heading">
+                    Deine Unterhaltungen
+                </h2>
+
+                <div class="conversation-preview selected">
+                    <div class="conversation-row">
+                        <span class="chat-avatar" aria-hidden="true">LM</span>
+                        <span class="conversation-name">Lena M.</span>
+                        <span class="conversation-time">10:42</span>
+                    </div>
+                    <p class="conversation-listing">
+                        Einführung in die Allgemeine BWL
+                    </p>
+                    <p class="conversation-snippet">
+                        Perfekt, dann bis morgen!
+                    </p>
+                </div>
+
+                <div class="conversation-preview">
+                    <div class="conversation-row">
+                        <span class="chat-avatar" aria-hidden="true">JK</span>
+                        <span class="conversation-name">Jonas K.</span>
+                        <span class="conversation-time">Gestern</span>
+                    </div>
+                    <p class="conversation-listing">
+                        Wissenschaftlicher Taschenrechner
+                    </p>
+                    <p class="conversation-snippet">
+                        Ja, der Rechner ist noch verfügbar.
+                    </p>
+                </div>
+            </aside>
+
+            <section class="chat-main" aria-labelledby="chat-partner">
+                <header class="chat-header">
+                    <span class="chat-avatar" aria-hidden="true">LM</span>
+                    <div>
+                        <h2 id="chat-partner">Lena M.</h2>
+                        <p>Unterhaltung zum Angebot</p>
+                    </div>
+                </header>
+
+                <div class="chat-offer">
+                    <strong>
+                        Einführung in die Allgemeine BWL (27. Aufl.)
+                    </strong>
+                    <p>Tauschen · Beispielangebot</p>
+                </div>
+
+                <div class="chat-messages">
+                    <p class="chat-day">Heute · Beispielverlauf</p>
+
+                    <div class="chat-message">
+                        <div class="message-bubble">
+                            <p>
+                                Hallo! Interessierst du dich noch
+                                für das BWL-Buch?
+                            </p>
+                        </div>
+                        <p class="message-meta">Lena M. · 10:15</p>
+                    </div>
+
+                    <div class="chat-message mine">
+                        <div class="message-bubble">
+                            <p>
+                                Hi Lena! Ja, gerne. Können wir uns
+                                morgen am Campus Schöneberg treffen?
+                            </p>
+                        </div>
+                        <p class="message-meta">Du · 10:28</p>
+                    </div>
+
+                    <div class="chat-message">
+                        <div class="message-bubble">
+                            <p>
+                                Gerne, um 14 Uhr vor der Bibliothek.
+                                Perfekt, dann bis morgen!
+                            </p>
+                        </div>
+                        <p class="message-meta">Lena M. · 10:42</p>
+                    </div>
+                </div>
+
+                <div class="chat-composer">
+                    <label for="message">Deine Nachricht</label>
+
+                    <div class="composer-row">
+                        <textarea
+                            id="message"
+                            rows="2"
+                            placeholder="Nachricht schreiben …"
+                            aria-describedby="composer-note"
+                        ></textarea>
+
+                        <button type="button" disabled>
+                            Senden
+                        </button>
+                    </div>
+
+                    <p id="composer-note" class="composer-note">
+                        Vorschau: Eingaben werden noch nicht gesendet
+                        oder gespeichert. Die Unterhaltungsauswahl
+                        ist noch nicht aktiv.
+                    </p>
+                </div>
+            </section>
+        </div>
+    </div>
+</main>
+{% endblock %}

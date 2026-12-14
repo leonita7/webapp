@@ -16,7 +16,7 @@ login_manager = LoginManager(app)
 login_manager.login_view = "login"
 
 from db import db, User, Listing, Category, ListingImage, ListingStatus
-from forms import CreateListingForm, DeleteListingForm
+from forms import CreateListingForm, DeleteListingForm, EditProfileForm
 
 
 @login_manager.user_loader
@@ -104,7 +104,22 @@ def profile():
         completed_count=completed_count,
         saved_count=saved_count
     )
+@app.route('/profile/edit', methods=['GET', 'POST'])
+@login_required
+def edit_profile():
+    form = EditProfileForm()
 
+    if form.validate_on_submit():
+        current_user.first_name = form.first_name.data.strip()
+        current_user.last_name = form.last_name.data.strip()
+        db.session.commit()
+        return redirect(url_for('profile'))
+
+    if request.method == 'GET':
+        form.first_name.data = current_user.first_name
+        form.last_name.data = current_user.last_name
+
+    return render_template('edit_profile.html', form=form)
 @app.route('/listings/')
 def listings():
 

@@ -23,7 +23,7 @@ def unauthorized():
     return redirect(url_for('login'))
 
 from db import db, User, Listing, Category, ListingImage, ListingStatus
-from forms import CreateListingForm, DeleteListingForm
+from forms import CreateListingForm, DeleteListingForm, EditProfileForm, ChangePasswordForm
 from favorite_forms import FavoriteForm
 
 
@@ -93,8 +93,62 @@ def profile():
         ListingStatus.name != 'deleted'
     ).all()
 
-    return render_template('profile.html', listings=listings)
+    active_count = Listing.query.join(ListingStatus).filter(
+        Listing.user_id == current_user.user_id,
+        ListingStatus.name.in_(['available', 'reserved'])
+    ).count()
 
+    completed_count = Listing.query.join(ListingStatus).filter(
+        Listing.user_id == current_user.user_id,
+        ListingStatus.name == 'completed'
+    ).count()
+
+    saved_count = len(current_user.favorites)
+
+    return render_template(
+        'profile.html',
+        listings=listings,
+        active_count=active_count,
+        completed_count=completed_count,
+        saved_count=saved_count
+    )
+@app.route('/profile/edit', methods=['GET', 'POST'])
+@login_required
+def edit_profile():
+    form = EditProfileForm()
+
+    if form.validate_on_submit():
+        current_user.first_name = form.first_name.data.strip()
+        current_user.last_name = form.last_name.data.strip()
+        db.session.commit()
+        return redirect(url_for('profile'))
+
+    if request.method == 'GET':
+        form.first_name.data = current_user.first_name
+        form.last_name.data = current_user.last_name
+
+    return render_template('edit_profile.html', form=form)
+@app.route('/profile/password', methods=['GET', 'POST'])
+@login_required
+def change_password():
+    form = ChangePasswordForm()
+
+    if form.validate_on_submit():
+        if not check_password_hash(
+            current_user.password_hash,
+            form.current_password.data
+        ):
+            form.current_password.errors.append(
+                'Das aktuelle Passwort ist falsch.'
+            )
+        else:
+            current_user.password_hash = generate_password_hash(
+                form.new_password.data
+            )
+            db.session.commit()
+            return redirect(url_for('profile'))
+
+    return render_template('change_password.html', form=form)
 @app.route('/listings/')
 @login_required
 def listings():

@@ -14,7 +14,7 @@ Dabei möchten wir insbesondere herausfinden:
 - Können Studierende Lernmaterialien einfach finden und anbieten?
 - Ist die Kontaktaufnahme zwischen Studierenden verständlich und unkompliziert?
 
-## 1. Durchgeführter Test – Online-Umfrage
+## 1. Durchgeführte Untersuchung – Online-Umfrage
 
 ### Ziel
 
@@ -59,7 +59,7 @@ Allerdings ist die Anzahl der Teilnehmenden begrenzt. Die Ergebnisse sind daher 
 
 Außerdem bedeutet die angegebene Nutzungsbereitschaft nicht automatisch, dass die Studierenden die Plattform später tatsächlich verwenden werden.
 
-## 2. Geplanter Test – Benutzerfreundlichkeit
+## 2. Geplante Untersuchung – Usability-Tests
 
 Nach der Entwicklung einer ersten funktionsfähigen Version möchten wir HWR Share mit Studierenden testen.
 

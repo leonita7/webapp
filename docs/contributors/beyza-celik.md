@@ -4,7 +4,7 @@
 
 ### Target grade
 
-Mein Ziel ist es, in diesem Modul eine Bewertung zwischen 1,0 und 1,7 zu erreichen. Dafür möchte ich aktiv an unserem Projekt mitarbeiten, meine Aufgaben zuverlässig erledigen und die behandelten Inhalte verstehen und praktisch anwenden können.
+Mein Ziel ist es, in diesem Modul eine Bewertung zwischen 1,0 und 1,7 zu erreichen.
 
 ### Personal goals
 
@@ -38,7 +38,20 @@ Mir ist bewusst, dass folgendes als Täuschungsversuch gewertet wird und zu eine
 
 Mir ist weiterhin bewusst, dass ich, sofern ich zur Erstellung dieser Arbeit KI-basierte Hilfsmittel verwendet habe, die Verantwortung für eventuell durch die KI generierte fehlerhafte oder verzerrte Inhalte, fehlerhafte Referenzen, Verstöße gegen das Datenschutz- und Urheberrecht oder Plagiate trage.
 
+---
 
+## Vertical Feature Ownership
+
+Ich war für die Gestaltung und Umsetzung der **Angebotsdetailansicht und Chatfunktion** in unserem Projekt HWR Share verantwortlich. 
+
+Meine Aufgaben umfassten die Darstellung der Angebotsinformation sowie die Möglichkeit, über ein Angebot eine Unterhaltung mit der anbietenden Person zu beginnen. Dazu gehörten die Übersicht eigener Unterhaltungen, die Anzeige des Nachrichtenverlaufs und das senden von Nachrichten. 
+Zudem habe ich die Angebotsübersicht mit der Detailseite und den Navigationseintrag "Nachhrichten" mit dem Postfach verbunden. 
+
+Im Backend entwickelte ich die Flask-Routen und Datenbankzugriffe für die vorhandenen Tabellen ´Conversation` und ´Message`.
+Die Chatfunktion prüft, ob die angemeldete Person an der jeweiligen Unterhaltung beteiligt ist, und verhindert unbefugtes Lesen und Senden sowie leere Nachrichten. Nachrichten werden dauerhaft gespeichert und nach dem Neuladen angezeigt. 
+Bei gelöschten Angeboten bleibt der Verlauf erhalten, während neue Nachrichten gesperrt werden. 
+
+Zusätzlich  passte ich meinen Bereich an die gemeinsame ´ListingsStatus`-Struktur an und testete den gegenseitigen Nachrichtenversand mit zwei Benutzerkonten. 
 
 ## Verantwortung für das vertikale Feature
 
@@ -62,6 +75,5 @@ Zu den Aufgabenbereichen gehören:
 - Abstimmung der individuellen Beitragsnachweise
 - Kontrolle der README und der Vollständigkeit des Repositorys
 
-## Dokumentation des Projektfortschritts
 
-Die konkreten Umsetzungsschritte, Git-Commits, Testergebnisse und weiteren Arbeitsnachweise werden im Laufe des Projekts ergänzt.
+

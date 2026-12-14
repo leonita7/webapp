@@ -1,6 +1,6 @@
 
 import secrets
-from flask import Flask, render_template, request, redirect, url_for, abort
+from flask import Flask, render_template, request, redirect, url_for, abort, jsonify
 from werkzeug.security import generate_password_hash, check_password_hash
 from flask_login import LoginManager, login_user, logout_user, login_required, current_user
 
@@ -15,8 +15,15 @@ app.config["SECRET_KEY"] = secrets.token_hex(32)
 login_manager = LoginManager(app)
 login_manager.login_view = "login"
 
+@login_manager.unauthorized_handler
+def unauthorized():
+    if request.path.startswith('/api/'):
+        return jsonify({"error": "Anmeldung erforderlich."}), 401
+
+    return redirect(url_for('login'))
+
 from db import db, User, Listing, Category, ListingImage, ListingStatus
-from forms import CreateListingForm, DeleteListingForm
+from forms import CreateListingForm, DeleteListingForm, EditProfileForm, ChangePasswordForm,  ChangeListingStatusForm
 from favorite_forms import FavoriteForm
 
 
@@ -86,9 +93,64 @@ def profile():
         ListingStatus.name != 'deleted'
     ).all()
 
-    return render_template('profile.html', listings=listings)
+    active_count = Listing.query.join(ListingStatus).filter(
+        Listing.user_id == current_user.user_id,
+        ListingStatus.name.in_(['available', 'reserved'])
+    ).count()
 
+    completed_count = Listing.query.join(ListingStatus).filter(
+        Listing.user_id == current_user.user_id,
+        ListingStatus.name == 'completed'
+    ).count()
+
+    saved_count = len(current_user.favorites)
+
+    return render_template(
+        'profile.html',
+        listings=listings,
+        active_count=active_count,
+        completed_count=completed_count,
+        saved_count=saved_count
+    )
+@app.route('/profile/edit', methods=['GET', 'POST'])
+@login_required
+def edit_profile():
+    form = EditProfileForm()
+
+    if form.validate_on_submit():
+        current_user.first_name = form.first_name.data.strip()
+        current_user.last_name = form.last_name.data.strip()
+        db.session.commit()
+        return redirect(url_for('profile'))
+
+    if request.method == 'GET':
+        form.first_name.data = current_user.first_name
+        form.last_name.data = current_user.last_name
+
+    return render_template('edit_profile.html', form=form)
+@app.route('/profile/password', methods=['GET', 'POST'])
+@login_required
+def change_password():
+    form = ChangePasswordForm()
+
+    if form.validate_on_submit():
+        if not check_password_hash(
+            current_user.password_hash,
+            form.current_password.data
+        ):
+            form.current_password.errors.append(
+                'Das aktuelle Passwort ist falsch.'
+            )
+        else:
+            current_user.password_hash = generate_password_hash(
+                form.new_password.data
+            )
+            db.session.commit()
+            return redirect(url_for('profile'))
+
+    return render_template('change_password.html', form=form)
 @app.route('/listings/')
+@login_required
 def listings():
 
     suche = request.args.get('suche', '').strip()
@@ -165,6 +227,56 @@ def add_favorite(listing_id):
         db.session.commit()
 
     return redirect(url_for('listings'))
+
+    return render_template('listings.html', listings=listings)
+
+
+@app.route('/api/listings/', methods=['GET'])
+@login_required
+def api_listings():
+    listings = Listing.query.join(ListingStatus).filter(
+        ListingStatus.name.in_(['available', 'reserved'])
+    ).all()
+
+    return jsonify({
+        "listings": [
+            {
+                "id": listing.listing_id,
+                "title": listing.title,
+                "description": listing.description,
+                "type": listing.listing_type,
+                "status": listing.status.name,
+                "condition": listing.condition,
+                "campus": listing.campus
+            }
+            for listing in listings
+        ]
+    }), 200
+
+
+@app.route('/api/listings/<int:listing_id>/', methods=['GET'])
+@login_required
+def api_listing_detail(listing_id):
+    listing = Listing.query.join(ListingStatus).filter(
+        Listing.listing_id == listing_id,
+        ListingStatus.name.in_(['available', 'reserved'])
+    ).first()
+
+    if listing is None:
+        return jsonify({
+            "error": "Angebot nicht gefunden."
+        }), 404
+
+    return jsonify({
+        "id": listing.listing_id,
+        "title": listing.title,
+        "description": listing.description,
+        "type": listing.listing_type,
+        "status": listing.status.name,
+        "condition": listing.condition,
+        "campus": listing.campus
+    }), 200
+
 
 @app.route('/listings/create/', methods=['GET', 'POST'])
 @login_required
@@ -263,6 +375,39 @@ def delete_listing(listing_id):
         db.session.commit()
 
     return redirect(url_for('listings'))
+
+@app.route('/listings/<int:listing_id>/status/<string:status_name>/', methods=['POST'])
+@login_required
+def change_listing_status(listing_id, status_name):
+    listing = db.get_or_404(Listing, listing_id)
+
+    if listing.user_id != current_user.user_id:
+        abort(403)
+
+    if listing.status.name == 'deleted':
+        abort(404)
+
+    form = ChangeListingStatusForm()
+
+    if not form.validate_on_submit():
+        abort(400)
+
+    allowed_transitions = {
+        'available': ['reserved', 'completed'],
+        'reserved': ['available', 'completed']
+    }
+
+    if status_name not in allowed_transitions.get(listing.status.name, []):
+        abort(409)
+
+    new_status = db.session.execute(
+        db.select(ListingStatus).filter_by(name=status_name)
+    ).scalar_one()
+
+    listing.status_id = new_status.status_id
+    db.session.commit()
+
+    return redirect(url_for('profile'))
 
 @app.route('/favorites/<int:listing_id>/remove/', methods=['POST'])
 @login_required

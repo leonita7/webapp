@@ -1,7 +1,7 @@
 from flask_wtf import FlaskForm
 from flask_wtf.file import FileField, FileAllowed
-from wtforms.fields import StringField, TextAreaField, SelectField, SubmitField
-from wtforms.validators import InputRequired, Length, ValidationError
+from wtforms.fields import StringField, TextAreaField, SelectField, SubmitField, PasswordField
+from wtforms.validators import InputRequired, Length, ValidationError, EqualTo
 
 
 class CreateListingForm(FlaskForm):
@@ -40,3 +40,39 @@ class EditListingForm(CreateListingForm):
 
 class DeleteListingForm(FlaskForm):
     submit = SubmitField('Angebot löschen')
+
+class ChangeListingStatusForm(FlaskForm):
+    submit = SubmitField('Status ändern')
+
+class EditProfileForm(FlaskForm):
+    first_name = StringField(
+        'Vorname',
+        validators=[InputRequired(), Length(max=100)]
+    )
+    last_name = StringField(
+        'Nachname',
+        validators=[InputRequired(), Length(max=100)]
+    )
+    submit = SubmitField('Profildaten speichern')
+
+
+class ChangePasswordForm(FlaskForm):
+    current_password = PasswordField(
+        'Aktuelles Passwort',
+        validators=[InputRequired()]
+    )
+    new_password = PasswordField(
+        'Neues Passwort',
+        validators=[
+            InputRequired(),
+            Length(min=8, message='Das Passwort muss mindestens 8 Zeichen lang sein.')
+        ]
+    )
+    confirm_password = PasswordField(
+        'Neues Passwort wiederholen',
+        validators=[
+            InputRequired(),
+            EqualTo('new_password', message='Die Passwörter stimmen nicht überein.')
+        ]
+    )
+    submit = SubmitField('Passwort ändern')

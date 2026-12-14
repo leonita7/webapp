@@ -74,5 +74,6 @@ Zu den Aufgabenbereichen gehören:
 | :-- | :--     | :--            | :--                             | :--                         |
 | 01  |Stitch (Google Labs),https://stitch.google.com|KI-gestützte Erstellung und Gestaltung von Benutzeroberflächen für die Webanwendung HWR Share. Unterstützung bei der Entwicklung von Designideen und visuellen Layouts.|UI-Design der Website, insbesondere die Gestaltung der Benutzeroberfläche. Generierte visuelle Elemente und Bilder wurden teilweise in die Website übernommen.|Die gewünschten Benutzeroberflächen wurden mithilfe von einer Texteingabe generiert. Die Ergebnisse dienten als visuelle Grundlage für die Umsetzung der Website.|
 
+| :-- | :--     | :--            | :--                             | :--                         |
 | 02 |ChatGPT, https://chatgpt.com/ | KI-gestützte Unterstützung bei der Auswertung und Interpretation der Umfrageergebnisse für HWR Share. | Auswertung der Umfrageergebnisse und Ableitung relevanter Erkenntnisse für die weitere Projektentwicklung. | Die Umfrageergebnisse wurden gemeinsam mit Leonita mithilfe von ChatGPT analysiert und interpretiert. Die gewonnenen Erkenntnisse dienten als Grundlage für die weitere Planung und Gestaltung der Website.|
 | ... |         |                |                                 |                             |

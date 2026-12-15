@@ -77,8 +77,8 @@ Die Anwendung läuft, zwei Benutzerkonten und mindestens ein verfügbares Angebo
 
 #### 1. Angebotsdetails und Anbieterinformationen ansehen
 
-1. Mit dem zweiten Benutzerkonto [anmelden]().
-2. Die [Angebotsübersicht]() öffnen.
+1. Mit dem zweiten Benutzerkonto [anmelden](http://127.0.0.1:5056/login).
+2. Die [Angebotsübersicht](http://127.0.0.1:5056/listings/) öffnen.
 3. Ein verfügbares Angebot des ersten Kontos auswälen.
 4. Prüfen, ob die Angebotsdetaills und Anbieterinformationen angezeigt werden.
 5. Die Bildanzeige prüfen. Falls kein Bild hinterlegt ist, wird der entsprechende Hinweis angezeigt. 
@@ -139,6 +139,14 @@ Das Löschen erfolgt über die Angebotsverwaltung. Gegenstand dieser Prüfung is
 
 | **Activities** | **Proof, e.g., git commits** | **Sources used** |
 | -------------- | ---------------------------- | ---------------- |
+| Gestaltung einer ersten Chatoberfläche mit Beispieldate | [9b508fc - Chat-Oberfläche mit Beispieldaten erstellt](https://github.com/leonita7/webapp/commit/9b508fc) | <http(https://hwrberlin.github.io/fswd/sqlalchemy.html)> |
+| Integration der Angebotsdetailansicht und Kontaktaufnahme über ein Angebot | [29314a5](https://github.com/leonita7/webapp/commit/29314a5) | <https(https://hwrberlin.github.io/fswd/flask.html)> |
+| Verarbeitung von Nachrichten über ein Formular und Weiterleitung nach dem Senden | [29314a5](https://github.com/leonita7/webapp/commit/29314a5) | <https(https://hwrberlin.github.io/fswd/flask.html#62-html-form-http-post-request)> |
+| Speicherung und Abfrage von Nachrichten und Konversationen | [29314a5](https://github.com/leonita7/webapp/commit/29314a5) | <http(https://hwrberlin.github.io/fswd/sqlalchemy.html)> |
+| Beschränkung des Chat-Zugriffs auf angemeldete Gesprächsteilnehmer | [29314a5](https://github.com/leonita7/webapp/commit/29314a5) | <http(https://flask-login.readthedocs.io/en/latest/#how-it-works)> & <http(https://flask-sqlalchemy.palletsprojects.com/en/stable/queries/#insert-update-delete)> |
+| Erhaltung der Chatansicht und Sperrung weiterer Nachrichten bei gelöschten Angeboten | [29314a5](https://github.com/leonita7/webapp/commit/29314a5) & [e57c4f5](https://github.com/leonita7/webapp/commit/e57c4f5) | <http(https://flask.palletsprojects.com/en/stable/quickstart/#redirects-and-errors)> & <http(https://flask-sqlalchemy.palletsprojects.com/en/stable/queries/#insert-update-delete)> |
+| Anpassung der Chatprüfung an die seperate Status-Tabelle und Verbindung der Navigation | [e57c4f5](https://github.com/leonita7/webapp/commit/e57c4f5) | <http(https://hwrberlin.github.io/fswd/sqlalchemy.html) |
+| Vereinheitlichung des Rücklinks in der Angebotsetailansicht zu “Zur Angebotsübersicht" | [14bb9f7](https://github.com/leonita7/webapp/commit/14bb9f7) | Bestehende Begriffe der gemeinsamen Benutzeroberfläche | 
 
 
 

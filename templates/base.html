@@ -46,9 +46,7 @@
                 <a class="nav-link {% if request.endpoint == 'profile' %}text-danger fw-bold{% endif %}" href="{{ url_for('profile') }}">
                     Mein Profil
                 </a>
-<a class="nav-link" href="{{ url_for('logout') }}">
-    Abmelden
-</a>
+
             {% else %}
 
                <a class="nav-link {% if request.endpoint == 'index' %}text-danger fw-bold{% endif %}" href="{{ url_for('index') }}">
@@ -72,6 +70,25 @@
 <main>
     {% block content %}{% endblock %}
 </main>
+
+<footer class="home-footer">
+    <div class="footer-inner">
+
+        <div class="footer-brand">
+            <a href="{{ url_for('index') }}" class="footer-logo-text">
+                HWR Share
+            </a>
+            <span>– HWR Berlin</span>
+        </div>
+
+        <div class="footer-links">
+            <a href="#">Impressum</a>
+            <a href="#">Datenschutz</a>
+        </div>
+
+    </div>
+</footer>
+
 
 <!-- Bootstrap JavaScript -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

@@ -53,6 +53,10 @@ Geplante Funktionen:
 - Kategorie auswählen.
 - Festlegen, ob das Material getauscht oder verschenkt werden soll.
 - Eigene Angebote bearbeiten oder löschen.
+- Bilder zum Lernmaterial hochladen.
+- Zustand und Campus angeben.
+- Bei Tauschangeboten den gewünschten Tauschgegenstand angeben.
+- Den Status eigener Angebote verwalten.
 
 Dadurch können Materialien weitergegeben werden, die ansonsten möglicherweise ungenutzt bleiben würden.
 
@@ -76,7 +80,10 @@ Jedes Angebot soll eine eigene Detailseite erhalten.
 Dort sollen die wichtigsten Informationen zum Lernmaterial angezeigt werden:
 
 - Titel und Beschreibung.
+- Bilder des Lernmaterials, sofern vorhanden.
 - Kategorie.
+- Zustand und Campus.
+- Aktueller Status des Angebots.
 - Art des Angebots: Tauschen oder Verschenken.
 - Informationen zur anbietenden Person.
 - Möglichkeit zur Kontaktaufnahme.
@@ -95,7 +102,19 @@ Dadurch können sie:
 
 Die Chatfunktion soll die Kontaktaufnahme zwischen anbietenden und interessierten Studierenden erleichtern.
 
-## Priorisierung der Funktionen
+### 6. Merkliste
+
+Studierende sollen interessante Angebote auf einer persönlichen
+Merkliste speichern können, um diese später leichter wiederzufinden.
+
+Geplante Funktionen:
+
+- Angebote zur Merkliste hinzufügen.
+- Gespeicherte Angebote anzeigen.
+- Einzelne Angebote aus der Merkliste entfernen.
+- Die gesamte Merkliste leeren.
+
+## Ursprüngliche Priorisierung der Funktionen
 
 Für die erste Version von HWR Share möchten wir uns auf die grundlegenden Funktionen konzentrieren.
 
@@ -111,6 +130,8 @@ Für die erste Version von HWR Share möchten wir uns auf die grundlegenden Funk
 | Niedrig | Merkliste | Zusätzliche Funktion für eine spätere Version. |
 
 Die Priorisierung berücksichtigt die Umfrageergebnisse und den begrenzten Umfang unseres Hochschulprojekts.
+
+Im Laufe der Entwicklung haben wir uns dazu entschieden, auch die Merkliste in die erste Version von HWR-Share aufzunehmen, obwohl diese ursprünglich eine niedrigere Priorität hatte.
 
 ## Weitere Ideen aus der Umfrage
 

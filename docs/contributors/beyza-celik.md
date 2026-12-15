@@ -4,7 +4,7 @@
 
 ### Target grade
 
-Mein Ziel ist es, in diesem Modul eine Bewertung zwischen 1,0 und 1,7 zu erreichen. Dafür möchte ich aktiv an unserem Projekt mitarbeiten, meine Aufgaben zuverlässig erledigen und die behandelten Inhalte verstehen und praktisch anwenden können.
+Mein Ziel ist es, in diesem Modul eine Bewertung zwischen 1,0 und 1,7 zu erreichen.
 
 ### Personal goals
 
@@ -38,17 +38,111 @@ Mir ist bewusst, dass folgendes als Täuschungsversuch gewertet wird und zu eine
 
 Mir ist weiterhin bewusst, dass ich, sofern ich zur Erstellung dieser Arbeit KI-basierte Hilfsmittel verwendet habe, die Verantwortung für eventuell durch die KI generierte fehlerhafte oder verzerrte Inhalte, fehlerhafte Referenzen, Verstöße gegen das Datenschutz- und Urheberrecht oder Plagiate trage.
 
+---
+
+## Vertical Feature Ownership
+
+### Vertical Feature - Angebotsdetailansicht und Chat
+
+Ich bin für die Detailansicht einzelner Angebote und die Chatfunktion innerhalb von HWR Share verantwortlich. Studierende können ein Angebot öffnen, die zugehörigen Angebots- und Anbieterinformationen ansehen und mit der anbietenden Person Kontakt aufnehmen.
+Zu meinem Aufgabenbereich gehören:
+
+- Umsetzung der Detailansicht für einzelne Angebote
+- Anzeige der vorhandenen Angebots- und Anbieterinformationen
+- Darstellung des Angebotsbildes beziehungsweise eines Hinweises bei fehlendem Bild
+- Verknüpfung der Angebotsübersicht mit der Detailansicht
+- Kontaktaufnahme mit der anbietenden Person über das Angebot
+- Verhinderung einer Kontaktaufnahme mit dem eigenen Konto
+- Anzeige der eigenen Unterhaltungen über „Nachrichten“
+- Anzeige der Gesprächspartner und Nachrichtenverläufe
+- Senden und Speichern von Textnachrichten
+- Verhinderung leerer Nachrichten
+- Beschränkung des Chat-Zugriffs auf die beteiligten Benutzerkonten
+- Anzeige neuer Nachrichten beim erneuten Laden der Seite
+- Erhaltung der Nachrichten nach Abmeldung und erneuter Anmeldung
+- Erhaltung bestehender Chatverläufe bei gelöschten Angeboten
+- Sperrung des Nachrichtenversands bei gelöschten Angeboten
+- Ausblenden des Nachrichtenformulars bei gelöschten Angeboten
+- Anpassung der Chatfunktion an das gemeinsame Statusmodell
+- Anbindung der Angebotsdetailansicht und Chatfunktion an die vorhandene Datenbank
+
+Die Umsetzung umfasst das Frontend, die Geschäftslogik und die Datenbankanbindung meines Features. Die von Leonitas Angebotsverwaltung bereitgestellten Daten werden in meiner Detailansicht angezeigt.
+
+### Step-by-step Walkthrough
+
+**Voraussetzungen**
+
+Die Anwendung läuft, zwei Benutzerkonten und mindestens ein verfügbares Angebot sind vorhanden. Das Angebot gehört dem ersten Konto. Das zweite Konto wird zur Kontaktaufnahme verwendet. Die Einrichtung von Kategorien und Angeboten gehört zur Vorbereitung und ist nicht Bestandteil meines Features.
 
 
-## Verantwortung für das vertikale Feature
+#### 1. Angebotsdetails und Anbieterinformationen ansehen
 
-### Eigenes Feature: Angebotsdetails und Chat
+1. Mit dem zweiten Benutzerkonto [anmelden]().
+2. Die [Angebotsübersicht]() öffnen.
+3. Ein verfügbares Angebot des ersten Kontos auswälen.
+4. Prüfen, ob die Angebotsdetaills und Anbieterinformationen angezeigt werden.
+5. Die Bildanzeige prüfen. Falls kein Bild hinterlegt ist, wird der entsprechende Hinweis angezeigt. 
 
-Verantwortlich für die Detailansicht der Angebote und die Chatfunktion innerhalb von HWR Share. Nutzer sollen detaillierte Informationen zu Angeboten einsehen und miteinander kommunizieren können. Außerdem soll die Kommunikation zur Vereinbarung von Übergabetreffen ermöglicht werden.
+#### 2. Nachricht senden
 
-Die Umsetzung umfasst das Frontend, die Geschäftslogik und die Datenbankanbindung.
+1. In der Angebotsdetailansicht die Schaltfläche zum Nachrichtensenden auswählen.
+2. Eine Testnachricht eingeben und absenden. 
+3. Prüfen, ob sie im Nachrichtenverlauf erscheint.
 
-## Verantwortung für das Portfolio
+#### 3. Nachricht empfangen und beantworten 
+
+1. Abmelden und mit dem ersten Konto anmelden. 
+2. In der Navigation "Nachrichten" öffnen. 
+3. Die Unterhaltung mit dem zweiten Konto auswählen.
+4. Die Nachricht lesen und eine Antwort senden.
+
+#### 4. Neue Nachrichten durch Neuladen anzeigen
+
+1. Den Chat mit dem zweiten Konto in einem getrennten Browserprofil öffnen.
+2. Mit dem ersten Konto eine weitere Nachricht senden.
+3. Die Chatseite beim zweiten Konto neu laden.
+4. Prüfen, ob die neue Nachricht angezeigt wird.
+
+#### 5. Leere Nachrichten verhindern
+
+1. Im Chat das Nachrichtenfeld leer lassen und auf „Senden“ klicken.
+2. Den Versuch mit ausschließlich Leerzeichen wiederholen.
+3. Prüfen, ob keine dieser Eingaben als neue Nachricht im Verlauf erscheint.
+
+#### 6. Nachrichten nach erneuter Anmeldung erhalten
+
+1. Abmelden und mit demselben Konto erneut anmelden.
+2. Über „Nachrichten“ die Unterhaltung öffnen.
+3. Prüfen, ob der bisherige Verlauf weiterhin vorhanden ist.
+
+#### 7. Zugriff durch ein unbeteiligtes Konto verhindern
+
+1. Als Gesprächsteilnehmer die Browseradresse des Chats kopieren.
+2. Abmelden und mit einem dritten, unbeteiligten Konto anmelden.
+3. Die kopierte Adresse öffnen.
+4. Prüfen, ob der Zugriff mit HTTP-Status 403 verweigert wird.
+5. Prüfen, ob die fremde Unterhaltung nicht in der eigenen Nachrichtenübersicht erscheint.
+
+#### 8. Chat nach dem Löschen des Angebots ansehen
+
+Diesen Schritt zuletzt mit einem dafür vorgesehenen Testangebot durchführen.
+
+1. Mit dem Eigentümerkonto das Testangebot über die vorhandene Angebotsverwaltung löschen.
+2. Über „Nachrichten“ die bestehende Unterhaltung öffnen.
+3. Prüfen, ob die bisherigen Nachrichten weiterhin lesbar sind.
+4. Prüfen, ob das Nachrichtenformular ausgeblendet ist.
+5. Die Anzeige mit dem zweiten Konto ebenfalls prüfen.
+
+Das Löschen erfolgt über die Angebotsverwaltung. Gegenstand dieser Prüfung ist das Verhalten meiner Chatfunktion nach dem Löschen.
+
+#### Proof of Ownership
+
+| **Activities** | **Proof, e.g., git commits** | **Sources used** |
+| -------------- | ---------------------------- | ---------------- |
+
+
+
+## Portfolio Ownership
 
 ### Portfolio D – Produktregeln, Dokumentationsqualität und Repository-Abgabe
 
@@ -57,11 +151,27 @@ Verantwortlich für die Abstimmung gemeinsamer Produktregeln sowie die Qualität
 Zu den Aufgabenbereichen gehören:
 
 - Abstimmung und Dokumentation gemeinsamer Produktregeln
-- Koordination und Pflege der Projektdokumentation
-- Überprüfung der Designentscheidungen
-- Abstimmung der individuellen Beitragsnachweise
-- Kontrolle der README und der Vollständigkeit des Repositorys
+- Überprüfung der einheitlichen Umsetzungen dieser Regeln
+- Kontrolle der Vollständigkeit und Verständlichkeit der Projektdokumentation 
+- Überprüfung der Designentscheidungen und indivudellen Beitragsnachweise 
+- Kontrolle der README und der Installations- und Startanleitung
+- Koordination eines vollständigen Abgabestands im Repository 
 
-## Dokumentation des Projektfortschritts
 
-Die konkreten Umsetzungsschritte, Git-Commits, Testergebnisse und weiteren Arbeitsnachweise werden im Laufe des Projekts ergänzt.
+## Design Decisions that I led
+
+- [03: Aktualisierung des Chatverlauf durch manuelles Neuladen der Seite](https://github.com/leonita7/webapp/blob/main/docs/design-decisions/dd-03.md) 
+
+- [04: Umgang mit Chats bei gelöschten Angeboten](https://github.com/leonita7/webapp/blob/main/docs/design-decisions/dd-04.md) 
+
+
+
+## AI Directory
+
+
+| **#** | **AI Tool** | **Purpose of Use** | **Affected Sections (Code+Docs)** | **Remarks, Procedure, Prompts** |
+| ----- | ----------- | ------------------ | --------------------------------- | ------------------------------- |
+| 01 | Google KI-Mddus | Nachfrage für das Neuladen der Chatseite, ob es eine automatische Alternative ohne Nutzung von JavaSkript gibt | [Chat und Angebotsdetail integriert, 2931a5](https://github.com/leonita7/webapp/commit/29314a5) | Mein Prompt an Google KI-Modus: "kann man über vs code mit nur flask und JINJA und python ein automatisch aktualisierende chat Funktion entwickeln oder braucht mana java bzw Javaskript dafür? sag nur ob es möglich ist ohne ein code zugeben" |
+| 02 | Google KI-Modus | Vergleich mit Ebay und Vinted zur Nachrichtensperre nach dem Löschen eines Angebots | [chat_feature.py](https://github.com/leonita7/webapp/blob/main/chat_feature.py) | "wenn man bei vinted oder ebay ein hochgeladnes artikel löscht, kann man die person dann noch anschreiben auf den artikel was die person online gestellt hat oder ist die chatfunktion für diesen artikel dann weg" |
+| 03 | Google KI-Modus | Um den Vorteil für das Erhalten des Chatsverlaufs, zu einem bereits gelöschten Angebot, zu verstehen (Meine Frage an Google KI-Modus war zwar für Ebay und Vinted gerichtet, aber dieselben Vorteile gelten ja auch für unsere Chatfunktion) | [app.py](https://github.com/leonita7/webapp/blob/main/app.py) | "was sind die Vorteile wenn man den chat weiterhin einsehen kann obwohl man den Artikel bereits verkauft oder gelöscht hat?" | 
+

@@ -100,6 +100,34 @@
                                 Bearbeiten
                             </a>
                         </li>
+
+                         {% if listing.status.name == 'available' %}
+                            <li>
+                                <form method="POST" action="{{ url_for('change_listing_status', listing_id=listing.listing_id, status_name='reserved') }}">
+                                    {{ status_form.hidden_tag() }}
+                                    <button type="submit" class="dropdown-item">Als reserviert markieren</button>
+                                </form>
+                            </li>
+                            <li>
+                                <form method="POST" action="{{ url_for('change_listing_status', listing_id=listing.listing_id, status_name='completed') }}">
+                                    {{ status_form.hidden_tag() }}
+                                    <button type="submit" class="dropdown-item">Als abgeschlossen markieren</button>
+                                </form>
+                            </li>
+                        {% elif listing.status.name == 'reserved' %}
+                            <li>
+                                <form method="POST" action="{{ url_for('change_listing_status', listing_id=listing.listing_id, status_name='available') }}">
+                                    {{ status_form.hidden_tag() }}
+                                    <button type="submit" class="dropdown-item">Als verfügbar markieren</button>
+                                </form>
+                            </li>
+                            <li>
+                                <form method="POST" action="{{ url_for('change_listing_status', listing_id=listing.listing_id, status_name='completed') }}">
+                                    {{ status_form.hidden_tag() }}
+                                    <button type="submit" class="dropdown-item">Als abgeschlossen markieren</button>
+                                </form>
+                            </li>
+                        {% endif %}
                         <li>
                             <a class="dropdown-item text-danger"
                                href="{{ url_for('confirm_delete_listing', listing_id=listing.listing_id) }}">

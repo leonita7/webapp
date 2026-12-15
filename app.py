@@ -88,6 +88,7 @@ def index():
 @app.route('/profile')
 @login_required
 def profile():
+    status_form = ChangeListingStatusForm()
     listings = Listing.query.join(ListingStatus).filter(
         Listing.user_id == current_user.user_id,
         ListingStatus.name != 'deleted'
@@ -110,7 +111,8 @@ def profile():
         listings=listings,
         active_count=active_count,
         completed_count=completed_count,
-        saved_count=saved_count
+        saved_count=saved_count,
+        status_form=status_form
     )
 @app.route('/profile/edit', methods=['GET', 'POST'])
 @login_required

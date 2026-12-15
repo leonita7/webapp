@@ -99,8 +99,4 @@ Damit Anbieter und Interessenten miteinander in Kontakt treten können, gibt es 
 
 ## Related Design Decisions
 
-[Link to the Design Decisions that explain important choices in your data model, such as the representation of user roles, relationships between entities, or data integrity constraints. Keep the rationale in those documents rather than duplicating it here. Use relative links for referencing, like so:
-
-- [01: How to access the database - SQL or SQLAlchemy](design-decisions/dd-01.md)
-
-[**Important:** The documented data model, including related Design Decisions, must reflect your app's actual implementation.]
+- [01: Separate status table or status attribute](design-decisions/dd-01.md)

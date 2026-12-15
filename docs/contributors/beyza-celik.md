@@ -42,26 +42,107 @@ Mir ist weiterhin bewusst, dass ich, sofern ich zur Erstellung dieser Arbeit KI-
 
 ## Vertical Feature Ownership
 
-Ich war für die Gestaltung und Umsetzung der **Angebotsdetailansicht und Chatfunktion** in unserem Projekt HWR Share verantwortlich. 
+### Vertical Feature - Angebotsdetailansicht und Chat
 
-Meine Aufgaben umfassten die Darstellung der Angebotsinformation sowie die Möglichkeit, über ein Angebot eine Unterhaltung mit der anbietenden Person zu beginnen. Dazu gehörten die Übersicht eigener Unterhaltungen, die Anzeige des Nachrichtenverlaufs und das senden von Nachrichten. 
-Zudem habe ich die Angebotsübersicht mit der Detailseite und den Navigationseintrag "Nachhrichten" mit dem Postfach verbunden. 
+Ich bin für die Detailansicht einzelner Angebote und die Chatfunktion innerhalb von HWR Share verantwortlich. Studierende können ein Angebot öffnen, die zugehörigen Angebots- und Anbieterinformationen ansehen und mit der anbietenden Person Kontakt aufnehmen.
+Zu meinem Aufgabenbereich gehören:
 
-Im Backend entwickelte ich die Flask-Routen und Datenbankzugriffe für die vorhandenen Tabellen ´Conversation` und ´Message`.
-Die Chatfunktion prüft, ob die angemeldete Person an der jeweiligen Unterhaltung beteiligt ist, und verhindert unbefugtes Lesen und Senden sowie leere Nachrichten. Nachrichten werden dauerhaft gespeichert und nach dem Neuladen angezeigt. 
-Bei gelöschten Angeboten bleibt der Verlauf erhalten, während neue Nachrichten gesperrt werden. 
+- Umsetzung der Detailansicht für einzelne Angebote
+- Anzeige der vorhandenen Angebots- und Anbieterinformationen
+- Darstellung des Angebotsbildes beziehungsweise eines Hinweises bei fehlendem Bild
+- Verknüpfung der Angebotsübersicht mit der Detailansicht
+- Kontaktaufnahme mit der anbietenden Person über das Angebot
+- Verhinderung einer Kontaktaufnahme mit dem eigenen Konto
+- Anzeige der eigenen Unterhaltungen über „Nachrichten“
+- Anzeige der Gesprächspartner und Nachrichtenverläufe
+- Senden und Speichern von Textnachrichten
+- Verhinderung leerer Nachrichten
+- Beschränkung des Chat-Zugriffs auf die beteiligten Benutzerkonten
+- Anzeige neuer Nachrichten beim erneuten Laden der Seite
+- Erhaltung der Nachrichten nach Abmeldung und erneuter Anmeldung
+- Erhaltung bestehender Chatverläufe bei gelöschten Angeboten
+- Sperrung des Nachrichtenversands bei gelöschten Angeboten
+- Ausblenden des Nachrichtenformulars bei gelöschten Angeboten
+- Anpassung der Chatfunktion an das gemeinsame Statusmodell
+- Anbindung der Angebotsdetailansicht und Chatfunktion an die vorhandene Datenbank
 
-Zusätzlich  passte ich meinen Bereich an die gemeinsame ´ListingsStatus`-Struktur an und testete den gegenseitigen Nachrichtenversand mit zwei Benutzerkonten. 
+Die Umsetzung umfasst das Frontend, die Geschäftslogik und die Datenbankanbindung meines Features. Die von Leonitas Angebotsverwaltung bereitgestellten Daten werden in meiner Detailansicht angezeigt.
 
-## Verantwortung für das vertikale Feature
+### Step-by-step Walkthrough
 
-### Eigenes Feature: Angebotsdetails und Chat
+**Voraussetzungen**
 
-Verantwortlich für die Detailansicht der Angebote und die Chatfunktion innerhalb von HWR Share. Nutzer sollen detaillierte Informationen zu Angeboten einsehen und miteinander kommunizieren können. Außerdem soll die Kommunikation zur Vereinbarung von Übergabetreffen ermöglicht werden.
+Die Anwendung läuft, zwei Benutzerkonten und mindestens ein verfügbares Angebot sind vorhanden. Das Angebot gehört dem ersten Konto. Das zweite Konto wird zur Kontaktaufnahme verwendet. Die Einrichtung von Kategorien und Angeboten gehört zur Vorbereitung und ist nicht Bestandteil meines Features.
 
-Die Umsetzung umfasst das Frontend, die Geschäftslogik und die Datenbankanbindung.
 
-## Verantwortung für das Portfolio
+#### 1. Angebotsdetails und Anbieterinformationen ansehen
+
+1. Mit dem zweiten Benutzerkonto [anmelden]().
+2. Die [Angebotsübersicht]() öffnen.
+3. Ein verfügbares Angebot des ersten Kontos auswälen.
+4. Prüfen, ob die Angebotsdetaills und Anbieterinformationen angezeigt werden.
+5. Die Bildanzeige prüfen. Falls kein Bild hinterlegt ist, wird der entsprechende Hinweis angezeigt. 
+
+#### 2. Nachricht senden
+
+1. In der Angebotsdetailansicht die Schaltfläche zum Nachrichtensenden auswählen.
+2. Eine Testnachricht eingeben und absenden. 
+3. Prüfen, ob sie im Nachrichtenverlauf erscheint.
+
+#### 3. Nachricht empfangen und beantworten 
+
+1. Abmelden und mit dem ersten Konto anmelden. 
+2. In der Navigation "Nachrichten" öffnen. 
+3. Die Unterhaltung mit dem zweiten Konto auswählen.
+4. Die Nachricht lesen und eine Antwort senden.
+
+#### 4. Neue Nachrichten durch Neuladen anzeigen
+
+1. Den Chat mit dem zweiten Konto in einem getrennten Browserprofil öffnen.
+2. Mit dem ersten Konto eine weitere Nachricht senden.
+3. Die Chatseite beim zweiten Konto neu laden.
+4. Prüfen, ob die neue Nachricht angezeigt wird.
+
+#### 5. Leere Nachrichten verhindern
+
+1. Im Chat das Nachrichtenfeld leer lassen und auf „Senden“ klicken.
+2. Den Versuch mit ausschließlich Leerzeichen wiederholen.
+3. Prüfen, ob keine dieser Eingaben als neue Nachricht im Verlauf erscheint.
+
+#### 6. Nachrichten nach erneuter Anmeldung erhalten
+
+1. Abmelden und mit demselben Konto erneut anmelden.
+2. Über „Nachrichten“ die Unterhaltung öffnen.
+3. Prüfen, ob der bisherige Verlauf weiterhin vorhanden ist.
+
+#### 7. Zugriff durch ein unbeteiligtes Konto verhindern
+
+1. Als Gesprächsteilnehmer die Browseradresse des Chats kopieren.
+2. Abmelden und mit einem dritten, unbeteiligten Konto anmelden.
+3. Die kopierte Adresse öffnen.
+4. Prüfen, ob der Zugriff mit HTTP-Status 403 verweigert wird.
+5. Prüfen, ob die fremde Unterhaltung nicht in der eigenen Nachrichtenübersicht erscheint.
+
+#### 8. Chat nach dem Löschen des Angebots ansehen
+
+Diesen Schritt zuletzt mit einem dafür vorgesehenen Testangebot durchführen.
+
+1. Mit dem Eigentümerkonto das Testangebot über die vorhandene Angebotsverwaltung löschen.
+2. Über „Nachrichten“ die bestehende Unterhaltung öffnen.
+3. Prüfen, ob die bisherigen Nachrichten weiterhin lesbar sind.
+4. Prüfen, ob das Nachrichtenformular ausgeblendet ist.
+5. Die Anzeige mit dem zweiten Konto ebenfalls prüfen.
+
+Das Löschen erfolgt über die Angebotsverwaltung. Gegenstand dieser Prüfung ist das Verhalten meiner Chatfunktion nach dem Löschen.
+
+#### Proof of Ownership
+
+| **Activities** | **Proof, e.g., git commits** | **Sources used** |
+| -------------- | ---------------------------- | ---------------- |
+
+
+
+## Portfolio Ownership
 
 ### Portfolio D – Produktregeln, Dokumentationsqualität und Repository-Abgabe
 

@@ -165,6 +165,18 @@ Zu den Aufgabenbereichen gehören:
 - Kontrolle der README und der Installations- und Startanleitung
 - Koordination eines vollständigen Abgabestands im Repository 
 
+| **Portfolio Task** | **Proof** |
+| ------------------ | --------- |
+| **Produktregeln** | |
+| Verhalten bestehender Chats nach dem Löschen eines Angebots dokumentieren | [dd-04](https://github.com/leonita7/webapp/blob/main/docs/design-decisions/dd-04.md), Umsetzung in [29314a5](https://github.com/leonita7/webapp/commit/29314a5) und Anpassung in  [e57c4f5](https://github.com/leonita7/webapp/commit/e57c4f5) |
+| Entscheidung zur Aktualisierung eingehender Nachrichten durch erneutes Laden dokumentieren | [dd-03](https://github.com/leonita7/webapp/blob/main/docs/design-decisions/dd-03.md) |
+| **Dokumentationsqualität** | |
+| Eigene Zuständigkeiten und Beiträge dokumentieren und überarbeiten | [1b0fba6](https://github.com/leonita7/webapp/commit/1b0fba6), [89baf41](https://github.com/leonita7/webapp/commit/89baf41) |
+| Designentscheidung für das eigene Feature dokumentieren | [dd-03](https://github.com/leonita7/webapp/blob/main/docs/design-decisions/dd-03.md) , [dd-04](https://github.com/leonita7/webapp/blob/main/docs/design-decisions/dd-04.md) |
+| **Repository-Abgabe** | |
+| Eigenen Feature-Beitrag zur Integration in den gemeinsamen Hauptbranch bereitstellen | [Pull Request #17- Feature/beyza chat](https://github.com/leonita7/webapp/pull/17) |
+| README und Startanleitung auf Nachvollziehbarkeit prüfen | [README](https://github.com/leonita7/webapp/blob/main/README.md) |
+
 
 ## Design Decisions that I led
 
@@ -182,4 +194,3 @@ Zu den Aufgabenbereichen gehören:
 | 01 | Google KI-Mddus | Nachfrage für das Neuladen der Chatseite, ob es eine automatische Alternative ohne Nutzung von JavaSkript gibt | [Chat und Angebotsdetail integriert, 2931a5](https://github.com/leonita7/webapp/commit/29314a5) | Mein Prompt an Google KI-Modus: "kann man über vs code mit nur flask und JINJA und python ein automatisch aktualisierende chat Funktion entwickeln oder braucht mana java bzw Javaskript dafür? sag nur ob es möglich ist ohne ein code zugeben" |
 | 02 | Google KI-Modus | Vergleich mit Ebay und Vinted zur Nachrichtensperre nach dem Löschen eines Angebots | [chat_feature.py](https://github.com/leonita7/webapp/blob/main/chat_feature.py) | "wenn man bei vinted oder ebay ein hochgeladnes artikel löscht, kann man die person dann noch anschreiben auf den artikel was die person online gestellt hat oder ist die chatfunktion für diesen artikel dann weg" |
 | 03 | Google KI-Modus | Um den Vorteil für das Erhalten des Chatsverlaufs, zu einem bereits gelöschten Angebot, zu verstehen (Meine Frage an Google KI-Modus war zwar für Ebay und Vinted gerichtet, aber dieselben Vorteile gelten ja auch für unsere Chatfunktion) | [app.py](https://github.com/leonita7/webapp/blob/main/app.py) | "was sind die Vorteile wenn man den chat weiterhin einsehen kann obwohl man den Artikel bereits verkauft oder gelöscht hat?" | 
-

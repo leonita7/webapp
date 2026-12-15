@@ -37,29 +37,6 @@ Mir ist weiterhin bewusst, dass ich, sofern ich zur Erstellung dieser Arbeit KI-
 
 # Alina Aydogdu
 
-## Verantwortung für das vertikale Feature
-
-### Eigenes Feature: Angebotsübersicht
-
-Verantwortlich für die Angebotsübersicht von HWR Share. Dieses Feature ermöglicht Nutzern, verfügbare Lernmaterialien und Angebote anzusehen und passende Materialien mithilfe von Kategorien sowie Such- und Filterfunktionen zu finden.
-
-Die Umsetzung umfasst das Frontend, die Geschäftslogik und die Datenbankanbindung.
-
-## Verantwortung für das Portfolio
-
-### Portfolio A – Discovery-Prozess und API
-
-Verantwortlich für die Koordination des Discovery-Prozesses und die Abstimmung der API.
-
-Zu den Aufgabenbereichen gehören:
-
-- Planung und Dokumentation der Discovery-Aktivitäten
-- Auswertung der Nutzerforschung und Identifikation von Wissenslücken
-- Definition des API-Zwecks
-- Abstimmung und Überprüfung der API-Funktionalität
-
----
-
 ## Portfolio Ownership
 
 ### Portfolio A – Discovery Process & API

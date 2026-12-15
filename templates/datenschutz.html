@@ -4,32 +4,76 @@
 {% block title %}Datenschutz – HWR Share{% endblock %}
 
 {% block content %}
-<div class="container py-5">
-    <h1>Datenschutzerklärung</h1>
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <h1 class="mb-4">Datenschutzerklärung</h1>
 
-    <section class="mt-4">
-        <h2>Allgemeine Informationen</h2>
-        <p>Hier folgen die Informationen zum Datenschutz bei HWR Share.</p>
-    </section>
+        <p class="text-muted small">
+            HWR Share ist ein studentisches Projekt im Kurs Full-Stack Web Development
+            an der Hochschule für Wirtschaft und Recht Berlin. Die Anwendung wird
+            lokal im Rahmen des Hochschulprojekts ausgeführt.
+        </p>
 
-    <section class="mt-4">
-        <h2>Registrierung und Benutzerkonto</h2>
-        <p>Hier folgen Informationen zur Verarbeitung personenbezogener Daten bei der Registrierung.</p>
-    </section>
+        <h2 class="h5 mt-4">1. Verantwortliche Stelle</h2>
+        <p>
+            Leonita Shabani, Alina Aydogdu, Melike Özen und Beyza Celik<br>
+            E-Mail: s_aydogdu25@stud.hwr-berlin.de
+        </p>
 
-    <section class="mt-4">
-        <h2>Nutzung der Plattform</h2>
-        <p>Hier folgen Informationen zur Nutzung der Angebote, Merkliste und Nachrichten.</p>
-    </section>
+        <h2 class="h5 mt-4">2. Welche Daten werden verarbeitet?</h2>
+        <p>
+            Bei der Nutzung von HWR Share werden personenbezogene Daten verarbeitet,
+            die für die Bereitstellung der Plattform erforderlich sind. Dazu gehören:
+        </p>
+        <ul>
+            <li>Vor- und Nachname, E-Mail-Adresse und Passwort-Hash bei der Registrierung</li>
+            <li>Angaben zu erstellten Angeboten sowie hochgeladene Bilder</li>
+            <li>Vorgemerkte Angebote in der Merkliste</li>
+            <li>Nachrichteninhalte und Zeitpunkte privater Unterhaltungen</li>
+            <li>Technisch notwendige Sitzungsdaten für die Anmeldung</li>
+        </ul>
+        <p>
+            Die Daten werden verwendet, um Nutzerkonten, Angebote, Merklisten
+            und die Kommunikation zwischen Studierenden zu ermöglichen.
+        </p>
 
-    <section class="mt-4">
-        <h2>Speicherung und Löschung</h2>
-        <p>Hier folgen Informationen zur Speicherung und Löschung personenbezogener Daten.</p>
-    </section>
+        <h2 class="h5 mt-4">3. Sichtbarkeit und Zugriff</h2>
+        <p>
+            Angebote und zugehörige Informationen können von angemeldeten
+            Nutzerinnen und Nutzern eingesehen werden. Private Nachrichten
+            sind den jeweils beteiligten Personen zugeordnet.
+        </p>
+        <p>
+            Auch die REST API, über die Angebotsdaten im JSON-Format abgerufen
+            werden können, ist nur für angemeldete Nutzer zugänglich.
+        </p>
 
-    <section class="mt-4">
-        <h2>Rechte der Nutzer</h2>
-        <p>Hier folgen Informationen zu den Datenschutzrechten der Nutzer.</p>
-    </section>
+        <h2 class="h5 mt-4">4. Speicherung und Löschung</h2>
+        <p>
+            Die Daten werden in der für das Projekt verwendeten Datenbank
+            gespeichert. Angebote können über die Anwendung gelöscht werden.
+            Dabei wird ihr Status auf „deleted“ gesetzt.
+        </p>
+
+        <h2 class="h5 mt-4">5. Weitergabe von Daten</h2>
+        <p>
+            HWR Share wird lokal im Rahmen eines Hochschulprojekts ausgeführt.
+            Eine Weitergabe personenbezogener Daten an externe Dienstleister
+            ist nach dem derzeitigen Projektstand nicht als eigene Funktion vorgesehen.
+        </p>
+
+        <h2 class="h5 mt-4">6. Deine Rechte</h2>
+        <p>
+            Betroffene Personen haben nach der DSGVO insbesondere das Recht auf
+            Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung,
+            Datenübertragbarkeit und Widerspruch.
+        </p>
+        <p>
+            Bei Fragen zum Datenschutz kann die oben genannte E-Mail-Adresse
+            kontaktiert werden.
+        </p>
+
+        <p class="text-muted small mt-5">Stand: Dezember 2026</p>
+    </div>
 </div>
 {% endblock %}

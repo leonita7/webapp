@@ -211,8 +211,112 @@ def create_favorites():
 
 # Beyza: Beispielkonversationen
 def create_conversations():
-    pass
+    lena = db.session.execute(
+        db.select(User).filter_by(
+            email="lena.mueller@stud.hwr-berlin.de"
+        )
+    ).scalar_one()
+
+    tom = db.session.execute(
+        db.select(User).filter_by(
+            email="tom.becker@stud.hwr-berlin.de"
+        )
+    ).scalar_one()
+
+    listing = db.session.execute(
+        db.select(Listing).filter_by(
+            user_id=lena.user_id,
+            title="Mathematik-Lehrbuch"
+        )
+    ).scalar_one()
+
+    conversation = db.session.execute(
+        db.select(Conversation).filter_by(
+            listing_id=listing.listing_id,
+            interested_user_id=tom.user_id
+        ).order_by(Conversation.conversation_id)
+    ).scalars().first()
+
+    if conversation is None:
+        db.session.add(Conversation(
+            listing_id=listing.listing_id,
+            interested_user_id=tom.user_id,
+            request_status="pending"
+        ))
+
+    db.session.commit()
+
 
 # Beyza: Beispielnachrichten
 def create_messages():
-    pass
+    from datetime import datetime
+
+    lena = db.session.execute(
+        db.select(User).filter_by(
+            email="lena.mueller@stud.hwr-berlin.de"
+        )
+    ).scalar_one()
+
+    tom = db.session.execute(
+        db.select(User).filter_by(
+            email="tom.becker@stud.hwr-berlin.de"
+        )
+    ).scalar_one()
+
+    listing = db.session.execute(
+        db.select(Listing).filter_by(
+            user_id=lena.user_id,
+            title="Mathematik-Lehrbuch"
+        )
+    ).scalar_one()
+
+    conversation = db.session.execute(
+        db.select(Conversation).filter_by(
+            listing_id=listing.listing_id,
+            interested_user_id=tom.user_id
+        ).order_by(Conversation.conversation_id)
+    ).scalars().first()
+
+    if conversation is None:
+        raise ValueError(
+            "Bitte zuerst create_conversations() ausführen."
+        )
+
+    messages = [
+        {
+            "sender": tom,
+            "content": (
+                "Hallo Lena, ist dein Mathematik-Lehrbuch noch zum Tauschen verfügbar?"
+            ),
+            "sent_at": datetime(2026, 12, 14, 10, 0)
+        },
+        {
+            "sender": lena,
+            "content": (
+                "Hallo Tom, ja! Ich suche ein Statistik-Lehrbuch. "
+                "Hast du eins zum Tauschen da?“
+            ),
+            "sent_at": datetime(2026, 12, 14, 10, 5)
+        }
+    ]
+
+    for data in messages:
+        existing_message = db.session.execute(
+            db.select(Message).filter_by(
+                conversation_id=conversation.conversation_id,
+                sender_id=data["sender"].user_id,
+                content=data["content"],
+                sent_at=data["sent_at"]
+            )
+        ).scalars().first()
+
+        if existing_message is None:
+            db.session.add(Message(
+                conversation_id=conversation.conversation_id,
+                sender_id=data["sender"].user_id,
+                content=data["content"],
+                sent_at=data["sent_at"]
+            ))
+
+    db.session.commit()
+

@@ -37,22 +37,6 @@ Mir ist weiterhin bewusst, dass ich, sofern ich zur Erstellung dieser Arbeit KI-
 
 # Alina Aydogdu
 
-## Portfolio Ownership
-
-### Portfolio A – Discovery Process & API
-
-Ich bin in unserem Team für die Aufgabenbereiche Discovery Process und API verantwortlich.
-
-Zu meinen Aufgabenbereichen gehören:
-
-- Planung der Discovery-Aktivitäten und Forschungsfragen
-- Dokumentation und Pflege der Nutzerforschungsergebnisse
-- Identifikation von offenen Forschungsfragen und fehlenden Erkenntnissen
-- Definition des Zwecks und der Funktionalitäten der API
-- Sicherstellung eines einheitlichen API-Verhaltens
-- Überprüfung der Funktionsfähigkeit und Vollständigkeit der API
-
----
 # Vertical Feature Ownership
 
 ## Vertical Feature 1 – Startseite und Navigation 

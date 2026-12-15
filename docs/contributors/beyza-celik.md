@@ -85,4 +85,12 @@ Zu den Aufgabenbereichen gehören:
 
 
 
+## AI Directory
+
+
+| **#** | **AI Tool** | **Purpose of Use** | **Affected Sections (Code+Docs)** | **Remarks, Procedure, Prompts** |
+| ----- | ----------- | ------------------ | --------------------------------- | ------------------------------- |
+| 01 | Google KI-Mddus | Nachfrage für das Neuladen der Chatseite, ob es eine automatische Alternative ohne Nutzung von JavaSkript gibt | [Chat und Angebotsdetail integriert, 2931a5](https://github.com/leonita7/webapp/commit/29314a5) | Mein Prompt an Google KI-Modus: "kann man über vs code mit nur flask und JINJA und python ein automatisch aktualisierende chat Funktion entwickeln oder braucht mana java bzw Javaskript dafür? sag nur ob es möglich ist ohne ein code zugeben" |
+| 02 | Google KI-Modus | Vergleich mit Ebay und Vinted zur Nachrichtensperre nach dem Löschen eines Angebots | [chat_feature.py](https://github.com/leonita7/webapp/blob/main/chat_feature.py) | | "wenn man bei vinted oder ebay ein hochgeladnes artikel löscht, kann man die person dann noch anschreiben auf den artikel was die person online gestellt hat oder ist die chatfunktion für diesen artikel dann weg" |
+| 03 | Google KI-Modus | Um den Vorteil für das Erhalten des Chatsverlaufs, zu einem bereits gelöschten Angebot, zu verstehen (Meine Frage an Google KI-Modus war zwar für Ebay und Vinted gerichtet, aber dieselben Vorteile gelten ja auch für unsere Chatfunktion) | [app.py](https://github.com/leonita7/webapp/blob/main/app.py) | "was sind die Vorteile wenn man den chat weiterhin einsehen kann obwohl man den Artikel bereits verkauft oder gelöscht hat?" | 
 

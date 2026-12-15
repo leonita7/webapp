@@ -140,17 +140,18 @@ Die Werte werden für das angemeldete Benutzerkonto ermittelt.
 
 ## Portfolio C – User Experience
 
-Ich bin im Team für die Abstimmung einer einheitlichen Nutzererfahrung sowie für die gestalterische und technische Konsistenz der Anwendung verantwortlich.
+Ich war für die Abstimmung einer einheitlichen Nutzererfahrung sowie für die gestalterische und technische Konsistenz von HWR Share verantwortlich.
 
-Zu meinen Aufgabenbereichen gehören:
-
-- Abstimmung der zentralen Nutzerreise
-- Einheitliche Navigation und Seitenstruktur
-- Abstimmung einheitlicher Formulare, Validierungen und Rückmeldungen
-- Überwachung gemeinsamer Code-Konventionen und der Integration
-
-
----
+| Portfolio Task | Concrete Tasks at HWR Share | Proof |
+| --- | --- | --- |
+| Navigation | Ich habe die Navigation für angemeldete und nicht angemeldete Nutzer angepasst. Der aktive Navigationspunkt wird hervorgehoben. Die Abmeldefunktion wurde ins Profil verschoben. | [Navigation](../../templates/base.html), [Abmelden im Profil](../design-decisions/dd-08.md) |
+| Einheitliches Design | Ich habe die Schaltflächen im Profil ausgerichtet und ihre Gestaltung an die roten und grauen Bootstrap-Schaltflächen der Anwendung angepasst. | [Profilseite](../../templates/profile.html), [Commit](https://github.com/leonita7/webapp/commit/fa71f12) |
+| Formulare | Ich habe die Formulare zur Profilbearbeitung und Passwortänderung umgesetzt. Dabei werden Eingaben geprüft und bei fehlerhaften Eingaben Rückmeldungen angezeigt. | [Formulare](../../forms.py), [Profilbearbeitung](../../templates/edit_profile.html), [Passwortänderung](../../templates/change_password.html) |
+| Einheitliche Begriffe | Ich habe die englischen Datenbankwerte für Angebotsarten und Status in der Profilansicht auf Deutsch dargestellt, damit sie mit der Angebotsübersicht übereinstimmen. | [Profilseite](../../templates/profile.html) |
+| Nutzerfreundliche Profilübersicht | Ich habe Kennzahlen für aktive Angebote, erfolgreiche Übergaben und gespeicherte Artikel ergänzt. Dadurch erhalten Nutzer einen schnellen Überblick über ihre Aktivitäten. | [Commit](https://github.com/leonita7/webapp/commit/c92d4b4), [Design Decision 09](../design-decisions/dd-09.md) |
+| Konsistente Interaktionen | Ich habe das Drei-Punkte-Menü im Profil um Statusaktionen erweitert. Dabei habe ich die von Leonita bereitgestellte Backend-Funktion eingebunden und die verfügbaren Aktionen vom jeweiligen Angebotsstatus abhängig gemacht. | [Commit](https://github.com/leonita7/webapp/commit/3a05e90) |
+| Integration | Ich habe die Profilfunktionen mit der Angebotsverwaltung verbunden. Die Statusänderungen erfolgen über POST-Formulare mit CSRF-Token. Die Bezeichnungen wurden an die bestehenden Statuswerte angepasst. | [Profilvorlage](../../templates/profile.html), [Statusfunktion](../../app.py), [Formular](../../forms.py) |
+| Designentscheidungen | Ich habe die Entscheidungen zur Passwortprüfung, zur Platzierung der Abmeldung und zur Anzeige der Profilkennzahlen dokumentiert. | [DD 07](../design-decisions/dd-07.md), [DD 08](../design-decisions/dd-08.md), [DD 09](../design-decisions/dd-09.md) |
 
 ## Design Decisions that I led
 

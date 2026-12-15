@@ -178,3 +178,15 @@ Zu meinen Aufgabenbereichen gehören:
 - [07: Passwortänderung mit Prüfung des aktuellen Passworts](../design-decisions/dd-07.md)
 - [08: Platzierung der Abmeldefunktion](../design-decisions/dd-08.md)
 - [09: Kennzahlen in der Profilübersicht](../design-decisions/dd-09.md)
+
+---
+
+## AI Directory
+
+| # | AI Tool | Purpose of Use | Affected Sections (Code + Docs) | Remarks, Procedure, Prompts |
+| :-- | :-- | :-- | :-- | :-- |
+| 01 | ChatGPT | Verständnis der Zusammenarbeit zwischen Profil und Angebotsverwaltung | `app.py`, `templates/profile.html` (Bezug: [3a05e90](https://github.com/leonita7/webapp/commit/3a05e9057e1dda7527d214579d7916835177d1ab)) | Wie können wir die Profilfunktionen mit der Angebotsverwaltung von Leonita abstimmen? Woran könnte es liegen, wenn eigene Angebote zunächst nicht im Profil erscheinen? |
+| 02 | ChatGPT | Einschätzung der Übersichtlichkeit der Profilseite | `templates/profile.html` (Bezug: [3f82d3b](https://github.com/leonita7/webapp/commit/3f82d3b0c77c7c2bc9261e6515a7ad16de2dccdb)) | Wie sollte ich die persönlichen Daten, eigenen Angebote und Kennzahlen auf der Profilseite anordnen, damit Studierende schnell finden, was sie suchen? |
+| 03 | ChatGPT | Verständnis der Zuordnung von Profilkennzahlen | `app.py`, `templates/profile.html` (Bezug: [c92d4b4](https://github.com/leonita7/webapp/commit/c92d4b4f5d4594e1a519aa0cbf731b737aee98b8)) | Welche Fehler können auftreten, wenn aktive Angebote, erfolgreiche Übergaben und gespeicherte Artikel für einzelne Nutzer gezählt werden? Wie kann ich die angezeigten Werte überprüfen? |
+| 04 | ChatGPT | Vergleich der Platzierung der Abmeldefunktion | `templates/base.html`, `templates/profile.html`, [DD-08](../design-decisions/dd-08.md) (Bezug: [fa71f12](https://github.com/leonita7/webapp/commit/fa71f12859559f7a2eea6f033ef4f90576914fb1)) | Welche Vor- und Nachteile hat es, die Abmeldung im Profil statt in der Navigation anzubieten? Welche Variante ist für unsere Plattform verständlicher? |
+| 05 | ChatGPT | Verständnis des Zusammenspiels der Nutzer- und Profilfunktionen | `app.py`, `forms.py`, `templates/edit_profile.html`, `templates/change_password.html` (Bezug: [03b0697](https://github.com/leonita7/webapp/commit/03b06979595111bfe793206b71a3f280206a1792)) | Wie kann ich überprüfen, ob Anmeldung, Profilbearbeitung und Passwortänderung sinnvoll zusammenarbeiten? Bitte erkläre es ohne fertigen Code. |

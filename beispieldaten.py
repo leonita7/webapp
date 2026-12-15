@@ -294,7 +294,7 @@ def create_messages():
             "sender": lena,
             "content": (
                 "Hallo Tom, ja! Ich suche ein Statistik-Lehrbuch. "
-                "Hast du eins zum Tauschen da?“
+                "Hast du eins zum Tauschen da?"
             ),
             "sent_at": datetime(2026, 12, 14, 10, 5)
         }
@@ -319,4 +319,13 @@ def create_messages():
             ))
 
     db.session.commit()
+
+if __name__ == "__main__":
+    with app.app_context():
+        create_users()
+        create_categories()
+        create_listings()
+        create_favorites()
+        create_conversations()
+        create_messages()
 

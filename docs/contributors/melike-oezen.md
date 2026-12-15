@@ -32,7 +32,7 @@ Mir ist bewusst, dass folgendes als Täuschungsversuch gewertet wird und zu eine
 - Die nicht vollständige Offenlegung genutzter KI-Systeme;
 - Jegliche Nutzung von Agentic AI.
 
-Mir ist weiterhin bewusst, dass ich, sofern ich zur Erstellung dieser Arbeit KI-basierte Hilfsmittel verwendet habe, die Verantwortung für eventuell durch die KI generierte fehlerhafte oder verzerrte Inhalte, fehlerhafte Referenzen, Verstöße gegen das Datenschutz- und Urheberrecht oder Plagiate trage. melike2
+Mir ist weiterhin bewusst, dass ich, sofern ich zur Erstellung dieser Arbeit KI-basierte Hilfsmittel verwendet habe, die Verantwortung für eventuell durch die KI generierte fehlerhafte oder verzerrte Inhalte, fehlerhafte Referenzen, Verstöße gegen das Datenschutz- und Urheberrecht oder Plagiate trage.
 
 ## Vertical Feature Ownership
 
@@ -118,24 +118,27 @@ Die Werte werden für das angemeldete Benutzerkonto ermittelt.
 2. Anschließend `http://127.0.0.1:5000/profile` öffnen.
 3. Prüfen, ob eine erneute Anmeldung erforderlich ist.
 
-#### Tätigkeiten und Nachweise
+#### Proof of Ownership
 
-| Tätigkeiten | Nachweis, z. B. Git-Commits | Verwendete Quellen |
+| Activities | Proof, e.g., git commits | Sources used |
 | :-- | :-- | :-- |
-| Vorbereitung der Anmeldung mit Flask-Login und Anpassung des Nutzermodells | [52f1a83](https://github.com/leonita7/webapp/commit/52f1a83a2637aa4bf4639c8704fcbb83d59bb512) | [Flask-Login](https://flask-login.readthedocs.io/en/latest/), [HWR – SQLAlchemy](https://hwrberlin.github.io/fswd/sqlalchemy.html) |
-| Implementierung der Registrierung, Anmeldung und Abmeldung | [c63a424](https://github.com/leonita7/webapp/commit/c63a424b91f116b296b81b52dfbf68bffc59d8e9) | [HWR – Flask routing + requests](https://hwrberlin.github.io/fswd/flask.html), [Werkzeug Security](https://werkzeug.palletsprojects.com/en/stable/utils/) |
-| Erstellung der Profilübersicht und Profilbearbeitung | [3f82d3b](https://github.com/leonita7/webapp/commit/3f82d3b0c77c7c2bc9261e6515a7ad16de2dccdb) | [HWR – User Interfaces, Abschnitte 2.2–2.3](https://hwrberlin.github.io/fswd/user-interfaces.html) |
-| Implementierung der Passwortänderung | [03b0697](https://github.com/leonita7/webapp/commit/03b06979595111bfe793206b71a3f280206a1792) | [Werkzeug Security](https://werkzeug.palletsprojects.com/en/stable/utils/), [HWR – User Interfaces](https://hwrberlin.github.io/fswd/user-interfaces.html) |
-| Berechnung und Anzeige der persönlichen Kennzahlen | [c92d4b4](https://github.com/leonita7/webapp/commit/c92d4b4f5d4594e1a519aa0cbf731b737aee98b8) | [HWR – SQLAlchemy, Abschnitte 7–8](https://hwrberlin.github.io/fswd/sqlalchemy.html) |
-| Anzeige der Angebotsstatus im Profil | [1dcc3aa](https://github.com/leonita7/webapp/commit/1dcc3aa27d769450d48e659a57221cd9e8fc5924), [0f30a05](https://github.com/leonita7/webapp/commit/0f30a05542) | [HWR – User Interfaces](https://hwrberlin.github.io/fswd/user-interfaces.html) |
-| Integration der Statusaktionen in das Profilmenü | [3a05e90](https://github.com/leonita7/webapp/commit/3a05e9057e1dda7527d214579d7916835177d1ab) | [HWR – User Interfaces](https://hwrberlin.github.io/fswd/user-interfaces.html), [Flask-WTF](https://flask-wtf.readthedocs.io/en/latest/) |
-| Verschieben der Abmeldung ins Profil und Anpassung der Schaltflächen | [fa71f12](https://github.com/leonita7/webapp/commit/fa71f12859559f7a2eea6f033ef4f90576914fb1) | [HWR – User Interfaces](https://hwrberlin.github.io/fswd/user-interfaces.html) |
-
----
+| Vorbereitung der Anmeldung und Integration von Flask-Login in das Nutzermodell | [52f1a83](https://github.com/leonita7/webapp/commit/52f1a83a2637aa4bf4639c8704fcbb83d59bb512) | [Flask-Login](https://flask-login.readthedocs.io/en/latest/) |
+| Implementierung von Registrierung, Login, Logout und erster Profilseite | [c63a424](https://github.com/leonita7/webapp/commit/c63a424b91f116b296b81b52dfbf68bffc59d8e9) | [HWR – Flask](https://hwrberlin.github.io/fswd/flask.html), [Werkzeug Security](https://werkzeug.palletsprojects.com/en/stable/utils/) |
+| Erstellung der Profilübersicht und Profilbearbeitung | [3f82d3b](https://github.com/leonita7/webapp/commit/3f82d3b0c77c7c2bc9261e6515a7ad16de2dccdb) | [HWR – User Interfaces](https://hwrberlin.github.io/fswd/user-interfaces.html) |
+| Implementierung der Passwortänderung mit Prüfung des bisherigen Passworts | [03b0697](https://github.com/leonita7/webapp/commit/03b06979595111bfe793206b71a3f280206a1792) | [Werkzeug Security](https://werkzeug.palletsprojects.com/en/stable/utils/), [HWR – User Interfaces](https://hwrberlin.github.io/fswd/user-interfaces.html) |
+| Ergänzung der persönlichen Kennzahlen im Profil | [c92d4b4](https://github.com/leonita7/webapp/commit/c92d4b4f5d4594e1a519aa0cbf731b737aee98b8) | [HWR – SQLAlchemy](https://hwrberlin.github.io/fswd/sqlalchemy.html) |
+| Anpassung der Statusabfragen an das Datenmodell | [85dc5c6](https://github.com/leonita7/webapp/commit/85dc5c601c54f6b0c9036e86ebd0a3282d209b26), [20b7eee](https://github.com/leonita7/webapp/commit/20b7eeeb2a58d241ff5f1640115522da64fdd93b) | [HWR – SQLAlchemy](https://hwrberlin.github.io/fswd/sqlalchemy.html) |
+| Anzeige des Angebotsstatus im Profil | [1dcc3aa](https://github.com/leonita7/webapp/commit/1dcc3aa27d769450d48e659a57221cd9e8fc5924) | [HWR – User Interfaces](https://hwrberlin.github.io/fswd/user-interfaces.html) |
+| Darstellung von Angebotsart und Status auf Deutsch | [0f30a05](https://github.com/leonita7/webapp/commit/0f30a055421970a9a0c712a8f29d2881b0a4d32f) | [HWR – User Interfaces](https://hwrberlin.github.io/fswd/user-interfaces.html) |
+| Integration der Statusaktionen im Profilmenü | [3a05e90](https://github.com/leonita7/webapp/commit/3a05e9057e1dda7527d214579d7916835177d1ab) | [Flask-WTF](https://flask-wtf.readthedocs.io/en/latest/) |
+| Verschieben der Abmeldung ins Profil und Ausrichten der Schaltflächen | [fa71f12](https://github.com/leonita7/webapp/commit/fa71f12859559f7a2eea6f033ef4f90576914fb1) | [HWR – User Interfaces](https://hwrberlin.github.io/fswd/user-interfaces.html) |
+| Entfernen der Abmeldung aus der Navigation | [2cbad73](https://github.com/leonita7/webapp/commit/2cbad73c1283a1e9eaf0ed1fd88b698e18549bdd) | [HWR – User Interfaces](https://hwrberlin.github.io/fswd/user-interfaces.html) |
+| Anpassung der Button-Farbe in der gemeinsamen Navigation | [478a100](https://github.com/leonita7/webapp/commit/478a100b84c5913959a3a265f8a6dfad27a3cb60) | [HWR – User Interfaces](https://hwrberlin.github.io/fswd/user-interfaces.html) |
+| Dokumentation des Vertical Features | [edb126e](https://github.com/leonita7/webapp/commit/edb126e4b53b3b71f19d0c89eecaf32c4c440594) | Contributors-Vorlage |
 
 # Portfolio Ownership
 
-## Portfolio C – Nutzererfahrung und Design- und Code-Konsistenz
+## Portfolio C – User Experience
 
 Ich bin im Team für die Abstimmung einer einheitlichen Nutzererfahrung sowie für die gestalterische und technische Konsistenz der Anwendung verantwortlich.
 
@@ -146,3 +149,11 @@ Zu meinen Aufgabenbereichen gehören:
 - Abstimmung einheitlicher Formulare, Validierungen und Rückmeldungen
 - Überwachung gemeinsamer Code-Konventionen und der Integration
 
+
+---
+
+## Design Decisions that I led
+
+- [07: Passwortänderung mit Prüfung des aktuellen Passworts](../design-decisions/dd-07.md)
+- [08: Platzierung der Abmeldefunktion](../design-decisions/dd-08.md)
+- [09: Kennzahlen in der Profilübersicht](../design-decisions/dd-09.md)

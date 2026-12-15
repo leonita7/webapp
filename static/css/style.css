@@ -287,6 +287,20 @@ body {
     font-weight: 500;
 }
 
+
+.footer-logo-text {
+    color: #DC3445;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.footer-logo-text:hover {
+    color: #C72D3D;
+}
+
+
+
 .footer-logo-icon {
     display: none;
 }
@@ -397,5 +411,5 @@ body {
     .footer-inner {
         flex-direction: column;
         text-align: center;
-    }
+    } 
 }

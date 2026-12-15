@@ -247,7 +247,11 @@ def api_listings():
                 "type": listing.listing_type,
                 "status": listing.status.name,
                 "condition": listing.condition,
-                "campus": listing.campus
+                "campus": listing.campus,
+                "image_urls": [
+                url_for('static', filename=image.image_url.removeprefix('/static/'))
+                for image in listing.images
+                ]
             }
             for listing in listings
         ]
@@ -274,7 +278,11 @@ def api_listing_detail(listing_id):
         "type": listing.listing_type,
         "status": listing.status.name,
         "condition": listing.condition,
-        "campus": listing.campus
+        "campus": listing.campus,
+        "image_urls": [
+            url_for('static', filename=image.image_url.removeprefix('/static/'))
+            for image in listing.images
+         ]
     }), 200
 
 

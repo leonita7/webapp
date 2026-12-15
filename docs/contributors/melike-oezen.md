@@ -167,6 +167,7 @@ Zu meinen Aufgabenbereichen gehören:
 | Persönliche Kennzahlen übersichtlich als Karten darstellen | [c92d4b4](https://github.com/leonita7/webapp/commit/c92d4b4f5d4594e1a519aa0cbf731b737aee98b8) |
 | Angebotsstatus an das gemeinsame Datenmodell anpassen | [20b7eee](https://github.com/leonita7/webapp/commit/20b7eeeb2a58d241ff5f1640115522da64fdd93b) |
 | **Design Decisions** | |
+| Entscheidung zur Passwortänderung mit Prüfung des aktuellen Passworts dokumentieren | [DD-07](../design-decisions/dd-07.md), [03b0697](https://github.com/leonita7/webapp/commit/03b06979595111bfe793206b71a3f280206a1792) |
 | Entscheidung zur Platzierung der Abmeldefunktion dokumentieren | [DD-08](../design-decisions/dd-08.md) |
 | Entscheidung zur Darstellung der Profilkennzahlen dokumentieren | [DD-09](../design-decisions/dd-09.md) |
 

@@ -34,41 +34,102 @@ Mir ist bewusst, dass folgendes als Täuschungsversuch gewertet wird und zu eine
 
 Mir ist weiterhin bewusst, dass ich, sofern ich zur Erstellung dieser Arbeit KI-basierte Hilfsmittel verwendet habe, die Verantwortung für eventuell durch die KI generierte fehlerhafte oder verzerrte Inhalte, fehlerhafte Referenzen, Verstöße gegen das Datenschutz- und Urheberrecht oder Plagiate trage. melike2
 
-# Vertical Feature Ownership
+## Vertical Feature Ownership
 
-## Eigenes Feature: Nutzer und Profile
+### Vertical Feature 1 – Nutzer- und Profilverwaltung
 
-Ich bin für die nutzerbezogenen Funktionen von HWR Share verantwortlich. Dazu gehören die Registrierung und der Login, die Erstellung und Verwaltung von Nutzerprofilen sowie die Anzeige der eigenen Angebote. Außerdem kümmere ich mich um die zugehörigen Benutzerfunktionen und Berechtigungen.
+Ich bin für die Nutzer- und Profilverwaltung innerhalb von HWR Share verantwortlich. Studierende können ein Konto erstellen, sich anmelden und ihre persönlichen Daten verwalten.
 
-Die Umsetzung umfasst das Frontend, die Geschäftslogik und die Datenbankanbindung.
+Zu meinem Aufgabenbereich gehören:
 
-### Registrierung
+- Registrierung neuer Benutzerkonten
+- Prüfung auf bereits registrierte E-Mail-Adressen
+- Hashing von Passwörtern vor der Speicherung
+- Implementierung der Anmeldung und Abmeldung mit Flask-Login
+- Erstellung und Schutz der Profilansicht
+- Bearbeitung von Vorname und Nachname
+- Änderung des Passworts mit Prüfung des bisherigen Passworts
+- Anzeige der eigenen Angebote im Profil
+- Integration der Statusaktionen im Profilmenü
+- Anzeige persönlicher Kennzahlen
+- Anbindung der Profilfunktionen an die Datenbank
 
-Bei der Registrierung können neue Nutzer ein Konto anlegen. Dabei prüfe ich, ob die angegebene E-Mail-Adresse bereits verwendet wird. Das Passwort wird vor dem Speichern gehasht, damit es nicht im Klartext in der Datenbank steht.
+Die Umsetzung umfasst das Frontend, die Geschäftslogik und die Datenbankanbindung. Bei der Einbindung der Angebotsfunktionen und Statusverwaltung habe ich mit Leonita zusammengearbeitet.
 
-### Login und Logout
+#### Step-by-step Walkthrough
 
-Beim Login werden die eingegebenen Zugangsdaten überprüft. Bei erfolgreicher Anmeldung wird eine Sitzung gestartet. Beim Logout wird diese Sitzung beendet.
+**1. Registrierung**
 
-### Profil und Profilbearbeitung
+1. Die Anwendung mit `flask run` starten.
+2. Im Browser `http://127.0.0.1:5000/register` öffnen.
+3. Vorname, Nachname, E-Mail-Adresse und Passwort eingeben.
+4. Das Passwort bestätigen.
+5. Die Registrierung abschicken.
+6. Erneut versuchen, ein Konto mit derselben E-Mail-Adresse anzulegen.
+7. Prüfen, ob eine Fehlermeldung angezeigt wird.
 
-Das eigene Profil ist nur für angemeldete Nutzer zugänglich. Dort können sie ihren Vornamen, Nachnamen und ihr Passwort ändern.
+**2. Anmeldung**
 
-### Eigene Angebote und Berechtigungen
+1. Die Seite `http://127.0.0.1:5000/login` öffnen.
+2. Die registrierte E-Mail-Adresse und das Passwort eingeben.
+3. Auf „Anmelden“ klicken.
+4. „Mein Profil“ öffnen.
+5. Prüfen, ob die persönlichen Daten angezeigt werden.
 
-Unter „Meine Angebote“ können Nutzer ihre Angebote ansehen, bearbeiten, löschen und deren Status ändern. Bei jeder Änderung prüft der Server, ob das Angebot zum angemeldeten Konto gehört. So bleiben fremde Angebote geschützt.
+**3. Profil bearbeiten**
 
-Nutzer können eigene Angebote als verfügbar, reserviert oder abgeschlossen markieren. Die Statusänderung erfolgt über ein Formular mit CSRF-Schutz.
+1. „Mein Profil“ öffnen.
+2. Auf „Profil bearbeiten“ klicken.
+3. Den Vornamen oder Nachnamen ändern.
+4. Die Änderungen speichern.
+5. Prüfen, ob die geänderten Daten im Profil angezeigt werden.
 
-### Kennzahlen
+**4. Passwort ändern**
 
-Im Profil werden die Anzahl der aktiven Angebote, der erfolgreichen Übergaben und der gespeicherten Artikel angezeigt. Die Werte werden aus der Datenbank für den angemeldeten Nutzer ermittelt. Dadurch erhalten Nutzer einen schnellen Überblick über ihre Aktivitäten.
+1. „Profil bearbeiten“ öffnen.
+2. Auf „Passwort ändern“ klicken.
+3. Das bisherige Passwort eingeben.
+4. Das neue Passwort eingeben und bestätigen.
+5. Das Formular abschicken.
+6. Sich abmelden und mit dem neuen Passwort anmelden.
 
-### Technische Umsetzung
+**5. Eigene Angebote im Profil**
 
-Die Flask-Anwendung wird in `app.py` gesteuert. Die Datenmodelle liegen in `db.py`, die Formulare in `forms.py`. Die Benutzeroberfläche wird über die HTML-Dateien dargestellt.
+1. „Mein Profil“ öffnen.
+2. Zum Bereich „Meine Angebote“ wechseln.
+3. Das Aktionsmenü eines eigenen Angebots öffnen.
+4. Die Option „Bearbeiten“ auswählen.
+5. Bei einem verfügbaren Angebot die Aktion „Als reserviert markieren“ auswählen.
+6. Prüfen, ob der aktualisierte Status angezeigt wird.
+7. Bei Bedarf die Aktion „Als abgeschlossen markieren“ auswählen.
 
-Die Profilansicht befindet sich in `templates/profile.html`. Die Anmeldung wird mit Flask-Login verwaltet. Die Datenbankanbindung erfolgt über Flask-SQLAlchemy.
+**6. Kennzahlen ansehen**
+
+1. „Mein Profil“ öffnen.
+2. Die Kennzahl „Aktive Angebote“ ansehen.
+3. Die Kennzahl „Erfolgreiche Übergaben“ ansehen.
+4. Die Kennzahl „Gespeicherte Artikel“ ansehen.
+
+Die Werte werden für das angemeldete Benutzerkonto ermittelt.
+
+**7. Abmeldung**
+
+1. Im Profil auf „Abmelden“ klicken.
+2. Anschließend `http://127.0.0.1:5000/profile` öffnen.
+3. Prüfen, ob eine erneute Anmeldung erforderlich ist.
+
+#### Tätigkeiten und Nachweise
+
+| Tätigkeiten | Nachweis, z. B. Git-Commits | Verwendete Quellen |
+| :-- | :-- | :-- |
+| Vorbereitung der Anmeldung mit Flask-Login und Anpassung des Nutzermodells | [52f1a83](https://github.com/leonita7/webapp/commit/52f1a83a2637aa4bf4639c8704fcbb83d59bb512) | [Flask-Login](https://flask-login.readthedocs.io/en/latest/), [HWR – SQLAlchemy](https://hwrberlin.github.io/fswd/sqlalchemy.html) |
+| Implementierung der Registrierung, Anmeldung und Abmeldung | [c63a424](https://github.com/leonita7/webapp/commit/c63a424b91f116b296b81b52dfbf68bffc59d8e9) | [HWR – Flask routing + requests](https://hwrberlin.github.io/fswd/flask.html), [Werkzeug Security](https://werkzeug.palletsprojects.com/en/stable/utils/) |
+| Erstellung der Profilübersicht und Profilbearbeitung | [3f82d3b](https://github.com/leonita7/webapp/commit/3f82d3b0c77c7c2bc9261e6515a7ad16de2dccdb) | [HWR – User Interfaces, Abschnitte 2.2–2.3](https://hwrberlin.github.io/fswd/user-interfaces.html) |
+| Implementierung der Passwortänderung | [03b0697](https://github.com/leonita7/webapp/commit/03b06979595111bfe793206b71a3f280206a1792) | [Werkzeug Security](https://werkzeug.palletsprojects.com/en/stable/utils/), [HWR – User Interfaces](https://hwrberlin.github.io/fswd/user-interfaces.html) |
+| Berechnung und Anzeige der persönlichen Kennzahlen | [c92d4b4](https://github.com/leonita7/webapp/commit/c92d4b4f5d4594e1a519aa0cbf731b737aee98b8) | [HWR – SQLAlchemy, Abschnitte 7–8](https://hwrberlin.github.io/fswd/sqlalchemy.html) |
+| Anzeige der Angebotsstatus im Profil | [1dcc3aa](https://github.com/leonita7/webapp/commit/1dcc3aa27d769450d48e659a57221cd9e8fc5924), [0f30a05](https://github.com/leonita7/webapp/commit/0f30a05542) | [HWR – User Interfaces](https://hwrberlin.github.io/fswd/user-interfaces.html) |
+| Integration der Statusaktionen in das Profilmenü | [3a05e90](https://github.com/leonita7/webapp/commit/3a05e9057e1dda7527d214579d7916835177d1ab) | [HWR – User Interfaces](https://hwrberlin.github.io/fswd/user-interfaces.html), [Flask-WTF](https://flask-wtf.readthedocs.io/en/latest/) |
+| Verschieben der Abmeldung ins Profil und Anpassung der Schaltflächen | [fa71f12](https://github.com/leonita7/webapp/commit/fa71f12859559f7a2eea6f033ef4f90576914fb1) | [HWR – User Interfaces](https://hwrberlin.github.io/fswd/user-interfaces.html) |
 
 ---
 

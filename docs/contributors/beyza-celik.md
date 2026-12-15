@@ -77,4 +77,12 @@ Zu den Aufgabenbereichen gehören:
 - Koordination eines vollständigen Abgabestands im Repository 
 
 
+## Design Decisions that I led
+
+- [03: Aktualisierung des Chatverlauf durch manuelles Neuladen der Seite](https://github.com/leonita7/webapp/blob/main/docs/design-decisions/dd-03.md) 
+
+- [04: Umgang mit Chats bei gelöschten Angeboten](https://github.com/leonita7/webapp/blob/main/docs/design-decisions/dd-04.md) 
+
+
+
 

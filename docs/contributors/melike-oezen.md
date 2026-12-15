@@ -136,22 +136,41 @@ Die Werte werden für das angemeldete Benutzerkonto ermittelt.
 | Anpassung der Button-Farbe in der gemeinsamen Navigation | [478a100](https://github.com/leonita7/webapp/commit/478a100b84c5913959a3a265f8a6dfad27a3cb60) | [HWR – User Interfaces](https://hwrberlin.github.io/fswd/user-interfaces.html) |
 | Dokumentation des Vertical Features | [edb126e](https://github.com/leonita7/webapp/commit/edb126e4b53b3b71f19d0c89eecaf32c4c440594) | Contributors-Vorlage |
 
-# Portfolio Ownership
+## Portfolio Ownership
 
-## Portfolio C – User Experience
+### Portfolio C – User Experience
 
-Ich war für die Abstimmung einer einheitlichen Nutzererfahrung sowie für die gestalterische und technische Konsistenz von HWR Share verantwortlich.
+Ich bin in unserem Team für die Abstimmung einer einheitlichen Nutzererfahrung sowie für die gestalterische und technische Konsistenz von HWR Share verantwortlich.
 
-| Portfolio Task | Concrete Tasks at HWR Share | Proof |
-| --- | --- | --- |
-| Navigation | Ich habe die Navigation für angemeldete und nicht angemeldete Nutzer angepasst. Der aktive Navigationspunkt wird hervorgehoben. Die Abmeldefunktion wurde ins Profil verschoben. | [Navigation](../../templates/base.html), [Abmelden im Profil](../design-decisions/dd-08.md) |
-| Einheitliches Design | Ich habe die Schaltflächen im Profil ausgerichtet und ihre Gestaltung an die roten und grauen Bootstrap-Schaltflächen der Anwendung angepasst. | [Profilseite](../../templates/profile.html), [Commit](https://github.com/leonita7/webapp/commit/fa71f12) |
-| Formulare | Ich habe die Formulare zur Profilbearbeitung und Passwortänderung umgesetzt. Dabei werden Eingaben geprüft und bei fehlerhaften Eingaben Rückmeldungen angezeigt. | [Formulare](../../forms.py), [Profilbearbeitung](../../templates/edit_profile.html), [Passwortänderung](../../templates/change_password.html) |
-| Einheitliche Begriffe | Ich habe die englischen Datenbankwerte für Angebotsarten und Status in der Profilansicht auf Deutsch dargestellt, damit sie mit der Angebotsübersicht übereinstimmen. | [Profilseite](../../templates/profile.html) |
-| Nutzerfreundliche Profilübersicht | Ich habe Kennzahlen für aktive Angebote, erfolgreiche Übergaben und gespeicherte Artikel ergänzt. Dadurch erhalten Nutzer einen schnellen Überblick über ihre Aktivitäten. | [Commit](https://github.com/leonita7/webapp/commit/c92d4b4), [Design Decision 09](../design-decisions/dd-09.md) |
-| Konsistente Interaktionen | Ich habe das Drei-Punkte-Menü im Profil um Statusaktionen erweitert. Dabei habe ich die von Leonita bereitgestellte Backend-Funktion eingebunden und die verfügbaren Aktionen vom jeweiligen Angebotsstatus abhängig gemacht. | [Commit](https://github.com/leonita7/webapp/commit/3a05e90) |
-| Integration | Ich habe die Profilfunktionen mit der Angebotsverwaltung verbunden. Die Statusänderungen erfolgen über POST-Formulare mit CSRF-Token. Die Bezeichnungen wurden an die bestehenden Statuswerte angepasst. | [Profilvorlage](../../templates/profile.html), [Statusfunktion](../../app.py), [Formular](../../forms.py) |
-| Designentscheidungen | Ich habe die Entscheidungen zur Passwortprüfung, zur Platzierung der Abmeldung und zur Anzeige der Profilkennzahlen dokumentiert. | [DD 07](../design-decisions/dd-07.md), [DD 08](../design-decisions/dd-08.md), [DD 09](../design-decisions/dd-09.md) |
+Zu meinen Aufgabenbereichen gehören:
+
+- Abstimmung der zentralen Nutzerreise
+- Vereinheitlichung der Navigation und Seitenstruktur
+- Verwendung einheitlicher deutscher Begriffe
+- Abstimmung von Formularen, Validierungen und Rückmeldungen
+- Vereinheitlichung der Gestaltung von Schaltflächen und Seiten
+- Abstimmung der Nutzerführung mit den anderen Teammitgliedern
+- Unterstützung gemeinsamer Code-Konventionen und der Integration
+
+| Portfolio Task | Proof |
+| :-- | :-- |
+| **Navigation und Nutzerführung** | |
+| Abmeldefunktion aus der Navigation entfernen | [2cbad73](https://github.com/leonita7/webapp/commit/2cbad73c1283a1e9eaf0ed1fd88b698e18549bdd) |
+| Abmeldung im Profil platzieren | [fa71f12](https://github.com/leonita7/webapp/commit/fa71f12859559f7a2eea6f033ef4f90576914fb1) |
+| Angebotsstatus und Angebotsart auf Deutsch darstellen | [0f30a05](https://github.com/leonita7/webapp/commit/0f30a055421970a9a0c712a8f29d2881b0a4d32f) |
+| Statusaktionen im Profilmenü integrieren | [3a05e90](https://github.com/leonita7/webapp/commit/3a05e9057e1dda7527d214579d7916835177d1ab) |
+| **Formulare und Rückmeldungen** | |
+| Profilbearbeitung mit Formularvalidierung ergänzen | [3f82d3b](https://github.com/leonita7/webapp/commit/3f82d3b0c77c7c2bc9261e6515a7ad16de2dccdb) |
+| Passwortänderung mit Prüfung des aktuellen Passworts ergänzen | [03b0697](https://github.com/leonita7/webapp/commit/03b06979595111bfe793206b71a3f280206a1792) |
+| **Gestaltung und Konsistenz** | |
+| Schaltflächen in der gemeinsamen Navigation gestalterisch anpassen | [478a100](https://github.com/leonita7/webapp/commit/478a100b84c5913959a3a265f8a6dfad27a3cb60) |
+| Persönliche Kennzahlen übersichtlich als Karten darstellen | [c92d4b4](https://github.com/leonita7/webapp/commit/c92d4b4f5d4594e1a519aa0cbf731b737aee98b8) |
+| Angebotsstatus an das gemeinsame Datenmodell anpassen | [20b7eee](https://github.com/leonita7/webapp/commit/20b7eeeb2a58d241ff5f1640115522da64fdd93b) |
+| **Design Decisions** | |
+| Entscheidung zur Platzierung der Abmeldefunktion dokumentieren | [DD-08](../design-decisions/dd-08.md) |
+| Entscheidung zur Darstellung der Profilkennzahlen dokumentieren | [DD-09](../design-decisions/dd-09.md) |
+
+---
 
 ## Design Decisions that I led
 

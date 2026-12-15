@@ -42,6 +42,34 @@ Ich bin für die nutzerbezogenen Funktionen von HWR Share verantwortlich. Dazu g
 
 Die Umsetzung umfasst das Frontend, die Geschäftslogik und die Datenbankanbindung.
 
+### Registrierung
+
+Bei der Registrierung können neue Nutzer ein Konto anlegen. Dabei prüfe ich, ob die angegebene E-Mail-Adresse bereits verwendet wird. Das Passwort wird vor dem Speichern gehasht, damit es nicht im Klartext in der Datenbank steht.
+
+### Login und Logout
+
+Beim Login werden die eingegebenen Zugangsdaten überprüft. Bei erfolgreicher Anmeldung wird eine Sitzung gestartet. Beim Logout wird diese Sitzung beendet.
+
+### Profil und Profilbearbeitung
+
+Das eigene Profil ist nur für angemeldete Nutzer zugänglich. Dort können sie ihren Vornamen, Nachnamen und ihr Passwort ändern.
+
+### Eigene Angebote und Berechtigungen
+
+Unter „Meine Angebote“ können Nutzer ihre Angebote ansehen, bearbeiten, löschen und deren Status ändern. Bei jeder Änderung prüft der Server, ob das Angebot zum angemeldeten Konto gehört. So bleiben fremde Angebote geschützt.
+
+Nutzer können eigene Angebote als verfügbar, reserviert oder abgeschlossen markieren. Die Statusänderung erfolgt über ein Formular mit CSRF-Schutz.
+
+### Kennzahlen
+
+Im Profil werden die Anzahl der aktiven Angebote, der erfolgreichen Übergaben und der gespeicherten Artikel angezeigt. Die Werte werden aus der Datenbank für den angemeldeten Nutzer ermittelt. Dadurch erhalten Nutzer einen schnellen Überblick über ihre Aktivitäten.
+
+### Technische Umsetzung
+
+Die Flask-Anwendung wird in `app.py` gesteuert. Die Datenmodelle liegen in `db.py`, die Formulare in `forms.py`. Die Benutzeroberfläche wird über die HTML-Dateien dargestellt.
+
+Die Profilansicht befindet sich in `templates/profile.html`. Die Anmeldung wird mit Flask-Login verwaltet. Die Datenbankanbindung erfolgt über Flask-SQLAlchemy.
+
 ---
 
 # Portfolio Ownership
